@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AiHub.BuildingBlocks\AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="../../Tenancy/AiHub.Modules.Tenancy.Contracts/AiHub.Modules.Tenancy.Contracts.csproj" />
+  </ItemGroup>
+</Project>

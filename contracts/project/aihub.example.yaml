@@ -1,0 +1,40 @@
+# Nümunə: Laravel API + Next.js frontend monorepo
+version: 1
+name: restoran-rezerv
+description: Restoranlar üçün masa rezervi
+apps:
+  - name: api
+    path: backend
+    type: backend
+    stack: laravel
+    runtime: { php: "8.4" }
+    port: 8000
+    health: /up
+    commands:
+      install: composer install --no-interaction
+      migrate: php artisan migrate --force
+      run: php artisan serve --host=0.0.0.0 --port=8000
+      test: php artisan test
+    env:
+      - { name: APP_KEY }
+      - { name: APP_ENV, secret: false }
+      - { name: STRIPE_SECRET, required: false, description: Ödəniş; boşdursa ödəniş söndürülür }
+    uses: [db, cache]
+  - name: web
+    path: frontend
+    type: web
+    stack: nextjs
+    runtime: { node: "22" }
+    port: 3000
+    commands:
+      install: npm ci
+      build: npm run build
+      run: npm start
+      test: npm test
+      ui_test: npx playwright test
+    env:
+      - { name: NEXT_PUBLIC_API_URL, secret: false }
+    uses: [api]
+services:
+  - { name: db, kind: postgres, version: "17", seed: backend/database/seed.sql }
+  - { name: cache, kind: redis, version: "7" }

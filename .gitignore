@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+browser-runner/node_modules/
+browser-runner/.browser-state/

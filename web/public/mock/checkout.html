@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="az">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödəniş təsdiqi</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 16px; color: #18181b; background: #fff; font: 13px/19px Inter, system-ui, sans-serif }
+  header, .row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+  header { padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid #e4e4e7 }
+  h1 { font-size: 14px; line-height: 20px; margin: 0 }
+  .status { border-radius: 9999px; background: #dcfce7; color: #14532d; padding: 2px 8px; font-size: 12px; white-space: nowrap }
+  .order { border: 1px solid #e4e4e7; padding: 12px; border-radius: 8px; background: #fafafb }
+  .row + .row { margin-top: 8px }
+  .row span:first-child { color: #52525b }
+  code { font-family: ui-monospace, monospace }
+  button { display: block; color: white; background: #4f46e5; border: 0; border-radius: 8px; width: 100%; margin-top: 12px; padding: 8px; font: inherit; cursor: pointer }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f4f4f5; background: #14151a }
+    header, .order { border-color: #272832 }
+    .order { background: #181920 }
+    .row span:first-child { color: #a1a1aa }
+  }
+</style>
+<header><h1>Ödəniş təsdiqi</h1><span class="status">Sessiya aktivdir</span></header>
+<div class="order">
+  <div class="row"><span>Sifariş #AZ-9410</span><code>148.50 ₼</code></div>
+  <div class="row"><span>Token yeniləməsi</span><code>200 OK · 42ms</code></div>
+</div>
+<button type="button" onclick="this.textContent='Ödəniş təsdiqləndi'; this.disabled=true">Ödənişi tamamla</button>
+<script src="/mock/workspace-preview.js"></script>
+</html>

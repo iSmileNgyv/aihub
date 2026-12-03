@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AiHub.BuildingBlocks\AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\AiHub.Modules.Agents.Contracts\AiHub.Modules.Agents.Contracts.csproj" />
+    <ProjectReference Include="../../Tenancy/AiHub.Modules.Tenancy.Contracts/AiHub.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../Models/AiHub.Modules.Models.Contracts/AiHub.Modules.Models.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AiHub.Modules.Agents.Tests" />
+  </ItemGroup>
+</Project>

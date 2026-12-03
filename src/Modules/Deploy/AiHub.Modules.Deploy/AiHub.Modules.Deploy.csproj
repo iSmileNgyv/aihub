@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../AiHub.BuildingBlocks/AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="../AiHub.Modules.Deploy.Contracts/AiHub.Modules.Deploy.Contracts.csproj" />
+    <ProjectReference Include="../../Plugins/AiHub.Modules.Plugins.Contracts/AiHub.Modules.Plugins.Contracts.csproj" />
+    <ProjectReference Include="../../Projects/AiHub.Modules.Projects.Contracts/AiHub.Modules.Projects.Contracts.csproj" />
+    <ProjectReference Include="../../Repos/AiHub.Modules.Repos.Contracts/AiHub.Modules.Repos.Contracts.csproj" />
+    <ProjectReference Include="../../Runners/AiHub.Modules.Runners.Contracts/AiHub.Modules.Runners.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AiHub.Wolverine.Generated" />
+    <InternalsVisibleTo Include="AiHub.Modules.Deploy.Tests" />
+  </ItemGroup>
+</Project>

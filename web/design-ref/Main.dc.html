@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects and servers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0E}
+a{color:#9AABFF}a:hover{color:#C3CDFF}
+.pg{font-family:Inter,system-ui,sans-serif;color:#E6E7EA;background:#0B0C0E;font-size:13px;line-height:1.45;min-height:100vh;position:relative}
+.pg *{box-sizing:border-box}
+.pg button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.muted{color:#9298A3}
+.dim{color:#7F858F}
+.btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid #2A2D33;background:#16181B;color:#E6E7EA;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#1E2126;color:#fff}
+.btn-p{background:#5B6CFF;border-color:#5B6CFF;color:#fff}
+.btn-p:hover{background:#6E7DFF;color:#fff}
+.btn-g{background:transparent;border-color:transparent;color:#B9BEC7}
+.btn-g:hover{background:#1A1C20}
+.card{background:#111214;border:1px solid #22252A;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;background:#16181B;border:1px solid #2A2D33;font-size:11px;color:#C4C8CF;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.sec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7F858F}
+.tab{height:44px;padding:0 4px;margin-right:18px;border:0;border-bottom:2px solid transparent;background:transparent;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.inp{height:36px;border-radius:8px;border:1px solid #2A2D33;background:#0D0E10;color:#E6E7EA;padding:0 12px;font:13px Inter,system-ui,sans-serif;width:100%}
+.inp.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid #18191C}
+.row:hover{background:#121316}
+.bar{height:8px;border-radius:4px;background:#1D1F23;overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.opt{border:1px solid #2A2D33;border-radius:10px;background:#0F1012;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.opt:hover{border-color:#3A3F48}
+</style>
+</helmet>
+<div class="pg">
+  <header style="display: flex; align-items: center; gap: 16px; padding: 0 24px; border-bottom: 1px solid #1C1E22; flex-wrap: wrap; min-height: 56px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 26px; height: 26px; border-radius: 7px; background: #5B6CFF; display: flex; align-items: center; justify-content: center">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>
+      </div>
+      <span style="font-weight: 600; font-size: 14px">Code</span>
+    </div>
+    <a href="Home.dc.html" class="btn btn-g" style="height: 28px; font-size: 12px">← Home</a>
+    <nav style="display: flex; margin-left: 20px" aria-label="Sections">
+      <button class="tab" onClick="{{ goProjects }}" style="{{ tProjects }}">Projects <span class="chip" style="height: 19px">{{ projectCount }}</span></button>
+      <button class="tab" onClick="{{ goServers }}" style="{{ tServers }}">Servers <span class="chip" style="height: 19px">{{ serverCount }}</span></button>
+    </nav>
+    <div style="flex: 1"></div>
+    <button class="btn" style="width: 220px; justify-content: space-between; color: #8B909A">
+      <span style="display: inline-flex; gap: 7px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search…</span>
+      <span class="mono" style="font-size: 11px">⌘K</span>
+    </button>
+    <div style="width: 30px; height: 30px; border-radius: 50%; background: #2B2F57; color: #C3CDFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 11px">IN</div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 22px">
+
+    <!-- ========== PROJECTS ========== -->
+    <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 22px; font-weight: 600">Projects</h1>
+          <p class="muted" style="margin: 0">Projects live on servers. One server can host many projects; idle previews sleep to save RAM.</p>
+        </div>
+        <div class="seg" style="display: inline-flex; padding: 2px; border-radius: 8px; background: #15171A; border: 1px solid #23262B; gap: 2px" role="group" aria-label="Group by">
+          <button onClick="{{ groupServer }}" style="height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; {{ gServer }}">By server</button>
+          <button onClick="{{ groupNone }}" style="height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; {{ gNone }}">All</button>
+        </div>
+        <button class="btn btn-p" onClick="{{ openNew }}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Add project
+        </button>
+      </div>
+
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+        <section class="card" style="overflow: hidden">
+          <sc-if value="{{ g.showHead }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #0E0F11; flex-wrap: wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9298A3" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect></svg>
+              <span style="font-weight: 600">{{ g.name }}</span>
+              <span class="dim" style="font-size: 12px">{{ g.spec }}</span>
+              <div style="flex: 1"></div>
+              <span class="muted" style="font-size: 12px">RAM {{ g.ram }}</span>
+              <div class="bar" style="width: 120px"><span style="width: {{ g.ramPct }}; background: {{ g.ramColor }}"></span></div>
+              <button class="btn btn-g" onClick="{{ goServers }}" style="height: 28px">Manage server</button>
+            </div>
+          </sc-if>
+          <div style="overflow-x: auto">
+            <div style="min-width: 900px">
+              <div class="row dim" style="font-size: 11.5px; padding-top: 8px; padding-bottom: 8px; background: #0F1012">
+                <span style="flex: 2.2">Project</span>
+                <span style="flex: 1.4">Detected stack</span>
+                <span style="flex: 1.1">Server · port</span>
+                <span style="flex: 1.4">Branch</span>
+                <span style="flex: 1">Preview</span>
+                <span style="flex: 2">Agent</span>
+                <span style="width: 150px"></span>
+              </div>
+              <sc-for list="{{ g.projects }}" as="p" hint-placeholder-count="3">
+                <div class="row">
+                  <span style="flex: 2.2; display: flex; gap: 10px; align-items: center; min-width: 0">
+                    <span style="width: 30px; height: 30px; border-radius: 8px; flex: none; background: #1A1C20; border: 1px solid #2A2D33; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: {{ p.tint }}">{{ p.initial }}</span>
+                    <span style="display: flex; flex-direction: column; min-width: 0">
+                      <span style="font-weight: 600">{{ p.name }}</span>
+                      <span class="dim" style="font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ p.repo }}</span>
+                    </span>
+                  </span>
+                  <span style="flex: 1.4" class="muted">{{ p.stack }}</span>
+                  <span style="flex: 1.1" class="mono muted"><span style="font-size: 11.5px">{{ p.server }}</span><span class="dim" style="font-size: 11.5px"> :{{ p.port }}</span></span>
+                  <span style="flex: 1.4; display: flex; gap: 6px; align-items: center; min-width: 0"><span class="mono" style="font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ p.branch }}</span><span class="chip" style="height: 18px; font-size: 10px">{{ p.vcs }}</span></span>
+                  <span style="flex: 1"><span class="chip"><span class="dot" style="background: {{ p.color }}"></span>{{ p.status }}</span></span>
+                  <span style="flex: 2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{ p.agentColor }}">{{ p.agent }}</span>
+                  <span style="width: 150px; display: flex; gap: 6px; justify-content: flex-end">
+                    <a class="btn btn-p" href="Workspace.dc.html" style="height: 30px">Open</a>
+                    <button class="btn" aria-label="More actions" style="height: 30px; width: 30px; padding: 0; justify-content: center">⋯</button>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+      </sc-for>
+    </sc-if>
+
+    <!-- ========== SERVERS ========== -->
+    <sc-if value="{{ isServers }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 22px; font-weight: 600">Servers</h1>
+          <p class="muted" style="margin: 0">Isolated VPS from the platform. Each one runs Docker; every project gets its own containers and port.</p>
+        </div>
+        <button class="btn btn-p">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          New server
+        </button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px">
+        <sc-for list="{{ servers }}" as="s" hint-placeholder-count="2">
+          <article class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9298A3" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>
+              <div style="flex: 1; display: flex; flex-direction: column">
+                <span style="font-weight: 600; font-size: 14px">{{ s.name }}</span>
+                <span class="dim" style="font-size: 12px">{{ s.spec }}</span>
+              </div>
+              <span class="chip"><span class="dot" style="background: #3FB68B"></span>{{ s.uptime }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; font-size: 12px"><span class="muted">Memory by project</span><span class="mono">{{ s.ram }}</span></div>
+              <div class="bar" style="height: 10px">
+                <sc-for list="{{ s.segments }}" as="seg" hint-placeholder-count="3">
+                  <span style="width: {{ seg.pct }}; background: {{ seg.color }}; border-right: 1px solid #111214"></span>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <sc-for list="{{ s.segments }}" as="seg" hint-placeholder-count="3">
+                  <span style="display: inline-flex; gap: 6px; align-items: center; font-size: 11.5px" class="muted"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ seg.color }}"></span>{{ seg.label }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+              <div style="display: flex; flex-direction: column; gap: 2px"><span class="dim" style="font-size: 11.5px">CPU</span><span style="font-weight: 600">{{ s.cpu }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 2px"><span class="dim" style="font-size: 11.5px">Disk</span><span style="font-weight: 600">{{ s.disk }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 2px"><span class="dim" style="font-size: 11.5px">Containers</span><span style="font-weight: 600">{{ s.containers }}</span></div>
+            </div>
+            <sc-if value="{{ s.warn }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 9px 12px; border-radius: 8px; background: rgba(229,165,75,.08); border: 1px solid #5A4421; font-size: 12px; color: #F3C987">{{ s.warnText }}</div>
+            </sc-if>
+            <div style="display: flex; gap: 8px; border-top: 1px solid #1C1E22; padding-top: 14px; flex-wrap: wrap">
+              <a class="btn btn-p" href="Workspace.dc.html">Manage</a>
+              <button class="btn">Shell</button>
+              <button class="btn">Resize</button>
+              <div style="flex: 1"></div>
+              <span class="dim" style="font-size: 12px; align-self: center">{{ s.projectNames }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- ========== ADD PROJECT DIALOG ========== -->
+  <sc-if value="{{ newOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(5,6,8,.72); display: flex; justify-content: center; align-items: flex-start; padding: 70px 16px; z-index: 50">
+      <div role="dialog" aria-label="Add project" class="card" style="width: 100%; max-width: 640px; background: #111214; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #1C1E22">
+          <span style="font-weight: 600; font-size: 15px; flex: 1">Add project</span>
+          <button class="btn btn-g" aria-label="Close" onClick="{{ closeNew }}" style="width: 30px; height: 30px; padding: 0; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <div style="display: flex; gap: 6px; padding: 12px 20px; border-bottom: 1px solid #1C1E22">
+          <sc-for list="{{ stepTabs }}" as="st" hint-placeholder-count="3">
+            <button onClick="{{ st.pick }}" style="flex: 1; display: flex; flex-direction: column; gap: 6px; border: 0; background: transparent; text-align: left; padding: 0">
+              <span style="height: 3px; width: 100%; border-radius: 2px; background: {{ st.bar }}"></span>
+              <span style="font-size: 12px; color: {{ st.color }}">{{ st.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+            <span class="sec">Where is the code?</span>
+            <sc-for list="{{ sources }}" as="o" hint-placeholder-count="3">
+              <button class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">
+                <span style="width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 1px; border: 2px solid {{ o.ring }}; display: inline-flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ o.fill }}"></span></span>
+                <span style="display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-weight: 600">{{ o.label }}</span>
+                  <span class="muted" style="font-size: 12px">{{ o.desc }}</span>
+                </span>
+              </button>
+            </sc-for>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span class="muted" style="font-size: 12px">{{ sourceField }}</span>
+              <input class="inp mono" type="text" value="{{ sourceValue }}">
+            </label>
+          </sc-if>
+
+          <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+            <span class="sec">Which server runs it?</span>
+            <sc-for list="{{ serverOpts }}" as="o" hint-placeholder-count="3">
+              <button class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">
+                <span style="width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 1px; border: 2px solid {{ o.ring }}; display: inline-flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ o.fill }}"></span></span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+                  <span style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600">{{ o.label }}</span><span class="dim" style="font-size: 12px">{{ o.spec }}</span></span>
+                  <span class="muted" style="font-size: 12px">{{ o.desc }}</span>
+                  <sc-if value="{{ o.hasBar }}" hint-placeholder-val="{{ true }}">
+                    <span class="bar" style="height: 6px"><span style="width: {{ o.pct }}; background: {{ o.barColor }}"></span></span>
+                  </sc-if>
+                </span>
+              </button>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; background: #0E0F11">
+              <button onClick="{{ toggleLog }}" style="border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 8px; text-align: left">
+                <span style="color: #9BE3C4">✓</span>
+                <span style="flex: 1; font-size: 12.5px">Scanned <span class="mono">{{ repoName }}</span> · {{ scanSummary }}</span>
+                <span class="chip">{{ detectSource }}</span>
+                <span class="dim" style="font-size: 11.5px">{{ logLabel }}</span>
+              </button>
+              <sc-if value="{{ logOpen }}" hint-placeholder-val="{{ true }}">
+                <div class="mono" style="display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; padding-top: 4px">
+                  <sc-for list="{{ scanLog }}" as="sl" hint-placeholder-count="4">
+                    <span style="display: flex; gap: 8px"><span style="width: 120px; color: #9298A3">{{ sl.folder }}</span><span style="color: {{ sl.color }}">{{ sl.text }}</span></span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{ isUnknown }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ unknownAsk }}" hint-placeholder-val="{{ true }}">
+                <div style="padding: 12px 14px; border-radius: 10px; background: rgba(229,165,75,.08); border: 1px solid #5A4421; display: flex; flex-direction: column; gap: 10px">
+                  <span style="font-weight: 600; font-size: 13px">Not sure how to run this one</span>
+                  <span class="muted" style="font-size: 12.5px">Found two apps (<span class="mono">admin/</span> and <span class="mono">site/</span>) and a <span class="mono">Makefile</span>, but nothing says which is the website.</span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button class="btn" onClick="{{ pickSite }}">site/ is the website</button>
+                    <button class="btn" onClick="{{ pickAdmin }}">admin/ is the website</button>
+                    <button class="btn btn-p" onClick="{{ startAiSetup }}">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+                      Let AI set it up
+                    </button>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ aiSetup }}" hint-placeholder-val="{{ false }}">
+                <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-color: #2A3060; background: #12142A">
+                  <span style="font-weight: 600; font-size: 12.5px; color: #C3CDFF">Claude Code set it up</span>
+                  <sc-for list="{{ aiSteps }}" as="ai" hint-placeholder-count="4">
+                    <span style="font-size: 12px; display: flex; gap: 8px"><span style="color: #9BE3C4">✓</span><span class="muted">{{ ai }}</span></span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </sc-if>
+
+            <sc-for list="{{ services }}" as="sv" hint-placeholder-count="3">
+              <div class="opt" style="cursor: default; {{ sv.optStyle }}">
+                <span style="width: 34px; height: 34px; border-radius: 8px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; background: #1A1C20; border: 1px solid #2A2D33; color: {{ sv.tint }}">{{ sv.ini }}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+                    <span class="chip" style="height: 20px; font-size: 10.5px">{{ sv.role }}</span>
+                    <label style="display: inline-flex">
+                      <span style="position: absolute; left: -9999px">Stack for {{ sv.role }}</span>
+                      <select value="{{ sv.det }}" onChange="{{ sv.change }}" style="height: 26px; border-radius: 6px; border: 1px solid #2A2D33; background: #16181B; color: #E6E7EA; font: 600 12.5px Inter, sans-serif; padding: 0 6px">
+                        <sc-for list="{{ sv.options }}" as="op" hint-placeholder-count="6">
+                          <option value="{{ op.id }}">{{ op.label }}</option>
+                        </sc-for>
+                      </select>
+                    </label>
+                    <sc-if value="{{ sv.changed }}" hint-placeholder-val="{{ false }}">
+                      <span class="dim" style="font-size: 11px">changed by you</span>
+                    </sc-if>
+                  </span>
+                  <span class="muted" style="font-size: 12px">{{ sv.what }}</span>
+                  <span class="mono dim" style="font-size: 11px">{{ sv.found }}</span>
+                  <sc-if value="{{ sv.hasNote }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; color: {{ sv.noteColor }}">{{ sv.note }}</span>
+                  </sc-if>
+                </span>
+                <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+                  <button onClick="{{ sv.toggle }}" aria-label="Run {{ sv.role }}" style="border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #9298A3">
+                    {{ sv.onLabel }}
+                    <span style="width: 30px; height: 17px; border-radius: 9px; position: relative; {{ sv.track }}"><span style="position: absolute; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; {{ sv.knob }}"></span></span>
+                  </button>
+                  <span class="chip" style="color: {{ sv.portColor }}">{{ sv.port }}</span>
+                  <span class="mono dim" style="font-size: 11px">{{ sv.ramLabel }}</span>
+                </span>
+              </div>
+            </sc-for>
+
+            <sc-if value="{{ addClosed }}" hint-placeholder-val="{{ true }}">
+              <button class="btn" onClick="{{ openAdd }}" style="width: fit-content">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Add service
+              </button>
+            </sc-if>
+            <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+              <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #0E0F11">
+                <span style="font-weight: 600; font-size: 12.5px">Add a service we missed</span>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <label style="display: flex; flex-direction: column; gap: 4px"><span class="dim" style="font-size: 11px">Folder</span><input class="inp mono" type="text" value="worker/" style="height: 32px"></label>
+                  <label style="display: flex; flex-direction: column; gap: 4px"><span class="dim" style="font-size: 11px">Stack</span>
+                    <select value="{{ addDet }}" onChange="{{ changeAddDet }}" style="height: 32px; border-radius: 8px; border: 1px solid #2A2D33; background: #0D0E10; color: #E6E7EA; font: 12.5px Inter, sans-serif; padding: 0 8px">
+                      <sc-for list="{{ allDetectors }}" as="op" hint-placeholder-count="6">
+                        <option value="{{ op.id }}">{{ op.label }}</option>
+                      </sc-for>
+                    </select>
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 4px"><span class="dim" style="font-size: 11px">Port (optional)</span><input class="inp mono" type="text" value="" placeholder="auto" style="height: 32px"></label>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button class="btn btn-p" onClick="{{ addService }}">Add</button>
+                  <button class="btn" onClick="{{ addService }}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+                    Let AI look at worker/
+                  </button>
+                  <button class="btn btn-g" onClick="{{ closeAdd }}">Cancel</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <div style="padding: 10px 12px; border-radius: 8px; border: 1px solid {{ fit.border }}; background: {{ fit.bg }}; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 12.5px">
+                <span style="flex: 1">Needs about <b>{{ fit.need }}</b> · {{ fit.serverName }} has <b>{{ fit.free }}</b> free</span>
+                <span style="color: {{ fit.color }}; font-weight: 600">{{ fit.verdict }}</span>
+              </div>
+              <div class="bar" style="height: 6px"><span style="width: {{ fit.pct }}; background: {{ fit.color }}"></span></div>
+              <sc-if value="{{ fit.tight }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <span class="muted" style="font-size: 12px; flex: 1">{{ fit.advice }}</span>
+                  <button class="btn" onClick="{{ useVps12 }}" style="height: 28px">Use dev-vps-12</button>
+                  <button class="btn" onClick="{{ useNew }}" style="height: 28px">New server</button>
+                </div>
+              </sc-if>
+            </div>
+
+            <button class="btn btn-g" onClick="{{ toggleAdv }}" style="justify-content: flex-start; color: #9298A3; width: fit-content">{{ advLabel }}</button>
+            <sc-if value="{{ advOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span class="dim" style="font-size: 12px">Saved to the repository as <span class="mono">dev.yml</span> — edit here or in the file. Same setup for every teammate and agent.</span>
+                <div class="mono" style="background: #08090A; border: 1px solid #1F2125; border-radius: 8px; padding: 10px 12px; font-size: 11.5px; line-height: 1.7; white-space: pre; overflow-x: auto; color: #C4C8CF">{{ devYml }}</div>
+              </div>
+            </sc-if>
+            <label style="display: flex; gap: 10px; align-items: center; font-size: 12.5px"><input type="checkbox" checked="{{ true }}" readOnly="{{ true }}" style="accent-color: #5B6CFF">Sleep after 30 min without activity</label>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid #1C1E22; background: #0E0F11">
+          <button class="btn btn-g" onClick="{{ back }}" style="{{ backStyle }}">Back</button>
+          <div style="flex: 1"></div>
+          <button class="btn" onClick="{{ closeNew }}">Cancel</button>
+          <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+            <button class="btn btn-p" onClick="{{ next }}">Continue</button>
+          </sc-if>
+          <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+            <a class="btn btn-p" href="Workspace.dc.html">Create &amp; open</a>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sampleRepo":{"editor":"enum","options":["mixed","procurement","billing","shop","messy"],"default":"mixed","section":"Prototype"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'projects', group: 'server', newOpen: false, step: 1, source: 'git', server: 'vps07', messyPick: null, aiSetup: false, adv: false, over: {}, off: {}, added: [], addOpen: false, addDet: 'python', logOpen: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const tabOn = 'border-bottom-color:#5B6CFF;color:#E6E7EA;';
+    const tabOff = 'color:#9298A3;';
+    const on = 'background:#1E2233;color:#C3CDFF;border-color:#343A66;';
+    const off = 'color:#9298A3;background:transparent;';
+
+    const P = [
+      { name: 'procurement', initial: 'P', tint: '#FF7A8A', repo: 'chrono://team/procurement', stack: 'Angular 18', srv: 'vps07', port: 4200, branch: 'feat/supplier-filter', vcs: 'ChronoVCS', status: 'Live', color: '#3FB68B', agent: 'Claude Code · Supplier status filter', agentColor: '#C3CDFF', ram: 0.52 },
+      { name: 'procurement-api', initial: 'A', tint: '#7FD1AE', repo: 'github.com/team/procurement-api', stack: 'NestJS · Postgres', srv: 'vps07', port: 3000, branch: 'main', vcs: 'Git', status: 'Live', color: '#3FB68B', agent: 'Codex · ready for review', agentColor: '#F3C987', ram: 0.46 },
+      { name: 'landing-site', initial: 'L', tint: '#9AABFF', repo: 'chrono://team/landing', stack: 'Next.js 15', srv: 'vps07', port: 3100, branch: 'redesign', vcs: 'ChronoVCS', status: 'Sleeping', color: '#E5A54B', agent: '—', agentColor: '#7F858F', ram: 0 },
+      { name: 'admin-panel', initial: 'D', tint: '#E8957A', repo: 'github.com/team/admin', stack: 'React + Vite', srv: 'vps07', port: 5173, branch: 'main', vcs: 'Git', status: 'Sleeping', color: '#E5A54B', agent: '—', agentColor: '#7F858F', ram: 0 },
+      { name: 'mobile-backend', initial: 'M', tint: '#B79CFF', repo: 'github.com/team/mobile-api', stack: 'FastAPI · Redis', srv: 'vps12', port: 8000, branch: 'feat/push', vcs: 'Git', status: 'Live', color: '#3FB68B', agent: 'Gemini CLI · Push notifications', agentColor: '#C3CDFF', ram: 0.64 },
+      { name: 'docs', initial: 'D', tint: '#9BE3C4', repo: 'chrono://team/docs', stack: 'Astro', srv: 'vps12', port: 4321, branch: 'main', vcs: 'ChronoVCS', status: 'Stopped', color: '#7F858F', agent: '—', agentColor: '#7F858F', ram: 0 }
+    ];
+    const SV = {
+      vps07: { name: 'dev-vps-07', spec: '1 vCPU · 2 GB · 20 GB SSD', total: 2, base: 0.26, cpu: '23%', disk: '7.8 / 20 GB', containers: '6 running', uptime: 'up 3d' },
+      vps12: { name: 'dev-vps-12', spec: '2 vCPU · 4 GB · 40 GB SSD', total: 4, base: 0.3, cpu: '11%', disk: '12 / 40 GB', containers: '3 running', uptime: 'up 9d' }
+    };
+    const palette = ['#5B6CFF', '#3FB68B', '#E5A54B', '#B79CFF'];
+    const proj = (p) => ({ ...p, server: SV[p.srv].name });
+    const used = (k) => SV[k].base + P.filter(p => p.srv === k).reduce((a, p) => a + p.ram, 0);
+
+    const groups = s.group === 'server'
+      ? Object.keys(SV).map(k => {
+          const u = used(k), pct = u / SV[k].total;
+          return { showHead: true, name: SV[k].name, spec: SV[k].spec + ' · ' + P.filter(p => p.srv === k).length + ' projects',
+            ram: u.toFixed(2) + ' / ' + SV[k].total + ' GB', ramPct: Math.round(pct * 100) + '%', ramColor: pct > 0.6 ? '#E5A54B' : '#3FB68B',
+            projects: P.filter(p => p.srv === k).map(proj) };
+        })
+      : [{ showHead: false, projects: P.map(proj) }];
+
+    const servers = Object.keys(SV).map(k => {
+      const sv = SV[k], u = used(k);
+      const live = P.filter(p => p.srv === k && p.ram > 0);
+      const segments = [{ label: 'system + Docker', pct: (sv.base / sv.total * 100) + '%', color: '#3A3F48' }]
+        .concat(live.map((p, i) => ({ label: p.name + ' · ' + Math.round(p.ram * 1024) + ' MB', pct: (p.ram / sv.total * 100) + '%', color: palette[i] })));
+      const asleep = P.filter(p => p.srv === k && p.ram === 0).length;
+      const pct = u / sv.total;
+      return { ...sv, ram: u.toFixed(2) + ' / ' + sv.total + ' GB', segments,
+        projectNames: P.filter(p => p.srv === k).length + ' projects · ' + asleep + ' asleep',
+        warn: pct > 0.6, warnText: 'Waking another project here may run out of memory. Resize to 4 GB or move a project to dev-vps-12.' };
+    });
+
+    const srcDefs = [
+      ['git', 'Git repository', 'GitHub, GitLab, Bitbucket or any Git URL.', 'Repository URL', 'https://github.com/team/inventory.git'],
+      ['chrono', 'ChronoVCS repository', 'Clone from your ChronoVCS server.', 'ChronoVCS URL', 'chrono://team/inventory'],
+      ['empty', 'Empty project', 'Start from an empty folder and let the agent scaffold it.', 'Project name', 'inventory']
+    ];
+    const radio = (sel) => ({ ring: sel ? '#5B6CFF' : '#3A3F48', fill: sel ? '#5B6CFF' : 'transparent', style: sel ? 'border-color:#4A55A8;background:#13152A;' : '' });
+    const sources = srcDefs.map(([id, label, desc]) => ({ label, desc, ...radio(s.source === id), pick: set({ source: id }) }));
+    const curSrc = srcDefs.find(x => x[0] === s.source);
+
+    const serverOpts = Object.keys(SV).map(k => {
+      const u = used(k), pct = u / SV[k].total;
+      return { label: SV[k].name, spec: SV[k].spec, hasBar: true, pct: Math.round(pct * 100) + '%', barColor: pct > 0.6 ? '#E5A54B' : '#3FB68B',
+        desc: P.filter(p => p.srv === k).length + ' projects · ' + u.toFixed(2) + ' GB of ' + SV[k].total + ' GB used' + (pct > 0.6 ? ' · tight' : ''),
+        ...radio(s.server === k), pick: set({ server: k }) };
+    }).concat([{ label: 'New server', spec: 'from 1 vCPU · 2 GB', hasBar: false, desc: 'A fresh isolated VPS, ready in about a minute.', ...radio(s.server === 'new'), pick: set({ server: 'new' }) }]);
+
+    const usedPorts = s.server === 'new' ? [] : P.filter(p => p.srv === s.server).map(p => p.port);
+    let port = 4200; while (usedPorts.indexOf(port) >= 0) port++;
+    // ---- step 3: detected services — each folder is matched by an independent detector
+    const DET = {
+      'angular':  { label: 'Angular', ini: 'A', tint: '#FF7A8A', runs: 'ng serve (hot reload)', what: 'Website with live reload', ram: 450, kind: 'app' },
+      'react':    { label: 'React · Vite', ini: 'Re', tint: '#8AB4F8', runs: 'vite', what: 'Website with live reload', ram: 250, kind: 'app' },
+      'vue':      { label: 'Vue · Vite', ini: 'Vue', tint: '#9BE3C4', runs: 'vite', what: 'Website with live reload', ram: 250, kind: 'app' },
+      'nextjs':   { label: 'Next.js', ini: 'N', tint: '#E6E7EA', runs: 'next dev', what: 'Website with live reload', ram: 500, kind: 'app' },
+      'rust':     { label: 'Rust', ini: 'Rs', tint: '#E8957A', runs: 'cargo watch -x run', what: 'Rebuilds and restarts on save', ram: 350, kind: 'app', note: 'First build takes about 2 minutes, later ones are incremental.' },
+      'spring':   { label: 'Spring Boot · Java', ini: 'J', tint: '#F3A65A', runs: 'gradle bootRun + devtools', what: 'Restarts on save (devtools)', ram: 600, kind: 'app' },
+      'dotnet':   { label: '.NET · C#', ini: 'C#', tint: '#B79CFF', runs: 'dotnet watch', what: 'Hot reload (dotnet watch)', ram: 350, kind: 'app' },
+      'laravel':  { label: 'Laravel · PHP', ini: 'PHP', tint: '#9AABFF', runs: 'php artisan serve', what: 'Reloads on save', ram: 250, kind: 'app' },
+      'go':       { label: 'Go', ini: 'Go', tint: '#7FD1AE', runs: 'air', what: 'Rebuilds on save (air)', ram: 120, kind: 'app' },
+      'python':   { label: 'Python · FastAPI', ini: 'Py', tint: '#F3D36B', runs: 'uvicorn --reload', what: 'Reloads on save', ram: 180, kind: 'app' },
+      'node':     { label: 'Node · Express', ini: 'JS', tint: '#9BE3C4', runs: 'node --watch', what: 'Restarts on save', ram: 200, kind: 'app' },
+      'postgres': { label: 'PostgreSQL 16', ini: 'PG', tint: '#8AB4F8', image: 'postgres:16', what: 'Database', ram: 150, kind: 'db' },
+      'mysql':    { label: 'MySQL 8', ini: 'My', tint: '#F3A65A', image: 'mysql:8', what: 'Database', ram: 400, kind: 'db' },
+      'mssql':    { label: 'SQL Server 2022', ini: 'MS', tint: '#F0616D', image: 'mssql/server:2022', what: 'Database', ram: 2048, kind: 'db', note: 'SQL Server alone needs about 2 GB RAM.' },
+      'redis':    { label: 'Redis 7', ini: 'R', tint: '#F0616D', image: 'redis:7', what: 'Cache and queues', ram: 30, kind: 'db' }
+    };
+    const allDetectors = Object.keys(DET).map(id => ({ id, label: DET[id].label }));
+    const sv0 = (role, det, folder, found, portNum, extra) => ({ role, det, folder, found, portNum, ...extra });
+    const REPOS = {
+      mixed: { url: 'https://github.com/team/my-app.git', detect: 'scanned the repository', files: 186,
+        services: [sv0('web', 'angular', 'frontend/', 'frontend/angular.json', 0, { preview: true }), sv0('api', 'rust', 'backend/', 'backend/Cargo.toml', 3000), sv0('db', 'postgres', 'backend/', 'backend/.env → DATABASE_URL', 5432)],
+        log: [['frontend/', 'angular.json → Angular 18 (Node 20 from .nvmrc)', '#9BE3C4'], ['backend/', 'Cargo.toml → Rust · axum', '#9BE3C4'], ['backend/.env', 'DATABASE_URL=postgres://… → PostgreSQL', '#9BE3C4'], ['docs/', 'markdown only — no app', '#7F858F'], ['scripts/', 'deploy.sh — skipped', '#7F858F']] },
+      procurement: { url: 'https://github.com/team/procurement.git', detect: 'scanned the repository', files: 412,
+        services: [sv0('web', 'angular', 'web/', 'web/angular.json', 0, { preview: true }), sv0('api', 'spring', 'api/', 'api/build.gradle', 8080), sv0('db', 'postgres', 'api/', 'api/application.yml → spring.datasource', 5432)],
+        log: [['web/', 'angular.json → Angular 18', '#9BE3C4'], ['api/', 'build.gradle + spring-boot → Spring Boot 3.3 · Java 21', '#9BE3C4'], ['api/application.yml', 'jdbc:postgresql → PostgreSQL', '#9BE3C4']] },
+      billing: { url: 'https://github.com/team/billing.git', detect: 'scanned the repository', files: 233,
+        services: [sv0('api', 'dotnet', 'Billing.Api/', 'Billing.Api.csproj, global.json', 0, { preview: true }), sv0('worker', 'dotnet', 'Billing.Worker/', 'Billing.Worker.csproj', -1), sv0('db', 'mssql', '', 'appsettings.Development.json → ConnectionStrings', 1433)],
+        log: [['Billing.Api/', '*.csproj (Web SDK) → ASP.NET Core 8', '#9BE3C4'], ['Billing.Worker/', '*.csproj (Worker SDK) → .NET Worker', '#9BE3C4'], ['appsettings.*.json', 'Server=…;Database=… → SQL Server', '#9BE3C4']] },
+      shop: { url: 'https://github.com/team/shop.git', detect: 'using your docker-compose.yml', files: 520,
+        services: [sv0('web', 'laravel', './', 'docker-compose.yml → app', 0, { preview: true }), sv0('assets', 'node', './', 'docker-compose.yml → vite', 5173), sv0('db', 'mysql', '', 'docker-compose.yml → db', 3306), sv0('cache', 'redis', '', 'docker-compose.yml → redis', 6379)],
+        log: [['docker-compose.yml', '4 services found — used as is, detectors skipped', '#9BE3C4']] },
+      messy: { url: 'https://github.com/team/legacy-portal.git', detect: 'needs your help', files: 1290, services: [],
+        log: [['admin/', 'package.json → React · Vite', '#F3C987'], ['site/', 'package.json → Vue · Vite', '#F3C987'], ['api/', 'go.mod → Go 1.22', '#9BE3C4'], ['Makefile', 'target “dev” found', '#9298A3'], ['(root)', 'no single entry point — asking you', '#F3C987']] }
+    };
+    const repoKey = this.props.sampleRepo ?? 'mixed';
+    let R = REPOS[repoKey] || REPOS.mixed;
+    const isUnknown = repoKey === 'messy';
+    let detectSource = R.detect;
+    if (isUnknown && s.messyPick) {
+      const site = s.messyPick === 'site';
+      R = { ...R, services: [sv0('web', site ? 'vue' : 'react', site ? 'site/' : 'admin/', (site ? 'site/' : 'admin/') + 'package.json', 0, { preview: true }), sv0('app', site ? 'react' : 'vue', site ? 'admin/' : 'site/', (site ? 'admin/' : 'site/') + 'package.json', 5174), sv0('api', 'go', 'api/', 'api/go.mod', 8081)] };
+      detectSource = 'you picked the website';
+    }
+    if (isUnknown && s.aiSetup) {
+      R = { ...R, services: [sv0('web', 'vue', 'site/', 'Makefile → dev → site/', 0, { preview: true }), sv0('api', 'go', 'api/', 'Makefile → dev → api/', 8081)] };
+      detectSource = 'set up by AI';
+    }
+    const base = R.services.concat(s.added);
+    const svcList = base.map((x, i) => {
+      const det = s.over[i] || x.det;
+      const d = DET[det];
+      const on = !s.off[i];
+      return { ...x, i, det, d, on };
+    });
+    const services = svcList.map(x => ({
+      role: x.role, det: x.det, ini: x.d.ini, tint: x.d.tint,
+      what: x.d.kind === 'db' ? x.d.what + (x.found.indexOf('docker-compose') >= 0 ? ' from your compose file' : '') : x.d.what + (x.preview ? ' · shown in preview' : ''),
+      found: x.found ? (x.custom ? 'added by you · ' : 'found in ') + x.found : '',
+      changed: !!s.over[x.i],
+      options: allDetectors.filter(o => DET[o.id].kind === x.d.kind),
+      change: (e) => this.setState({ over: { ...s.over, [x.i]: e.target.value } }),
+      hasNote: !!x.d.note && x.on, note: x.d.note, noteColor: x.d.ram > 1000 ? '#F3C987' : '#9298A3',
+      port: !x.on ? 'off' : x.preview ? 'preview :' + port : x.portNum < 0 ? 'no port' : ':' + (x.portNum || 'auto') + ' internal',
+      portColor: x.preview && x.on ? '#C3CDFF' : '#9298A3',
+      ramLabel: x.on ? '~' + x.d.ram + ' MB' : 'not started',
+      optStyle: !x.on ? 'opacity:.5;' : x.preview ? 'border-color:#343A66;' : '',
+      onLabel: x.on ? 'Run' : 'Off',
+      track: x.on ? 'background:#5B6CFF;' : 'background:#2A2D33;', knob: x.on ? 'left:15px;' : 'left:2px;',
+      toggle: () => this.setState({ off: { ...s.off, [x.i]: !s.off[x.i] } })
+    }));
+    const FREE = { vps07: 778, vps12: 3133, new: 1740 };
+    const need = svcList.filter(x => x.on).reduce((a, x) => a + x.d.ram, 0);
+    const free = FREE[s.server];
+    const gb = (mb) => (mb / 1024).toFixed(mb < 1024 ? 2 : 1) + ' GB';
+    const tight = need > free * 0.9;
+    const fit = {
+      need: need ? gb(need) : '—', free: gb(free), serverName: s.server === 'new' ? 'a new 2 GB server' : SV[s.server].name,
+      pct: Math.min(100, Math.round(need / free * 100)) + '%', tight,
+      verdict: !need ? '' : tight ? 'Too tight' : 'Fits', color: tight ? '#E5A54B' : '#3FB68B',
+      border: tight ? '#5A4421' : '#23262B', bg: tight ? 'rgba(229,165,75,.06)' : '#0E0F11',
+      advice: s.server === 'vps12' ? 'Even the biggest server is tight. Create a 4 GB server, or turn off a service you don’t need.' : 'Pick a server with more free memory, or turn off a service you don’t need.'
+    };
+    const yml = ['# dev.yml — generated by the platform, edit freely', 'services:'];
+    svcList.forEach(x => {
+      yml.push('  ' + x.role + ':' + (x.on ? '' : '      # off'));
+      if (x.d.image) yml.push('    image: ' + x.d.image);
+      else { yml.push('    path: ' + (x.folder || './')); yml.push('    stack: ' + x.det + '      # runs: ' + x.d.runs); }
+      if (x.preview) { yml.push('    port: ' + port); yml.push('    preview: true'); }
+      else if (x.portNum > 0) yml.push('    port: ' + x.portNum);
+      if (!x.on) yml.push('    enabled: false');
+    });
+    yml.push('sleep_after: 30m');
+    const scanLog = R.log.map(([folder, text, color]) => ({ folder, text, color }));
+
+    const stepNames = ['1 · Source', '2 · Server', '3 · Detected'];
+    const stepTabs = stepNames.map((label, i) => ({
+      label, pick: set({ step: i + 1 }),
+      bar: s.step >= i + 1 ? '#5B6CFF' : '#24262B', color: s.step === i + 1 ? '#E6E7EA' : '#7F858F'
+    }));
+
+    return {
+      services, fit, scanLog, scanSummary: R.files + ' files · ' + svcList.length + ' services', logOpen: s.logOpen, toggleLog: set({ logOpen: !s.logOpen }), logLabel: s.logOpen ? 'Hide' : 'Details',
+      allDetectors, addOpen: s.addOpen, addClosed: !s.addOpen, openAdd: set({ addOpen: true }), closeAdd: set({ addOpen: false }),
+      addDet: s.addDet, changeAddDet: (e) => this.setState({ addDet: e.target.value }),
+      addService: () => this.setState({ addOpen: false, added: s.added.concat([sv0(DET[s.addDet].kind === 'db' ? 'db2' : 'worker', s.addDet, 'worker/', 'worker/', DET[s.addDet].kind === 'db' ? 0 : -1, { custom: true })]) }),
+      isUnknown, unknownAsk: isUnknown && !s.messyPick && !s.aiSetup, aiSetup: isUnknown && s.aiSetup,
+      aiSteps: ['Read README.md and the Makefile', 'Found “make dev”: runs site/ (Vue) and api/ (Go 1.22)', 'Wrote dev.yml with 2 services', 'Started both · the preview answers on /'],
+      pickSite: set({ messyPick: 'site' }), pickAdmin: set({ messyPick: 'admin' }), startAiSetup: set({ aiSetup: true }),
+      toggleAdv: set({ adv: !s.adv }), advOpen: s.adv, advLabel: s.adv ? 'Hide advanced' : 'Advanced: commands, ports, versions ▸',
+      devYml: yml.join('\n'), repoName: R.url.split('/').pop().replace('.git', ''), detectSource,
+      useVps12: set({ server: 'vps12' }), useNew: set({ server: 'new' }),
+      isProjects: s.tab === 'projects', isServers: s.tab === 'servers',
+      goProjects: set({ tab: 'projects' }), goServers: set({ tab: 'servers' }),
+      tProjects: s.tab === 'projects' ? tabOn : tabOff, tServers: s.tab === 'servers' ? tabOn : tabOff,
+      projectCount: P.length, serverCount: Object.keys(SV).length,
+      groupServer: set({ group: 'server' }), groupNone: set({ group: 'none' }),
+      gServer: s.group === 'server' ? on : off, gNone: s.group === 'none' ? on : off,
+      groups, servers,
+      newOpen: s.newOpen, openNew: set({ newOpen: true, step: 1 }), closeNew: set({ newOpen: false }),
+      step1: s.step === 1, step2: s.step === 2, step3: s.step === 3, notLast: s.step < 3,
+      next: set({ step: Math.min(3, s.step + 1) }), back: set({ step: Math.max(1, s.step - 1) }),
+      backStyle: s.step === 1 ? 'visibility:hidden' : '',
+      stepTabs, sources, sourceField: curSrc[3], sourceValue: s.source === 'git' ? R.url : s.source === 'chrono' ? 'chrono://team/' + (repoKey === 'messy' ? 'legacy-portal' : repoKey) : curSrc[4], serverOpts,
+      port, portNote: usedPorts.length ? 'Port ' + port + ' picked automatically — ' + usedPorts.join(', ') + ' already used on this server.' : 'Port picked automatically.'
+    };
+  }
+}
+</script>
+</body>
+</html>

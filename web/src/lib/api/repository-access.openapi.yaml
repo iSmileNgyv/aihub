@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: AI Hub repository access extension
+  version: "1"
+paths:
+  /repository-access:
+    get:
+      parameters:
+        - { in: query, name: repository, schema: { type: string } }
+      responses:
+        "200":
+          description: Visible credentials
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/RepositoryCredential" } }
+        default: { $ref: "#/components/responses/Problem" }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RepositoryCredentialInput" }
+      responses:
+        "200":
+          description: Credential metadata
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RepositoryCredential" }
+        default: { $ref: "#/components/responses/Problem" }
+  /repository-access/{id}:
+    delete:
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Removed }
+        default: { $ref: "#/components/responses/Problem" }
+  /repository-access/{id}/test:
+    post:
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                runner_id: { type: string }
+      responses:
+        "204": { description: Connected }
+        default: { $ref: "#/components/responses/Problem" }
+  /projects/{project_id}/repository-access/retry:
+    post:
+      parameters:
+        - { in: path, name: project_id, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [connection_id]
+              properties:
+                connection_id: { type: string }
+      responses:
+        "204": { description: Queued }
+        default: { $ref: "#/components/responses/Problem" }
+components:
+  responses:
+    Problem:
+      description: Request failed
+      content:
+        application/problem+json:
+          schema: { $ref: "../../../../contracts/api/openapi-v1.yaml#/components/schemas/Problem" }
+  schemas:
+    RepositoryCredentialKind:
+      type: string
+      enum: [github, gitlab, bitbucket, https, ssh, chronovcs]
+    RepositoryCredentialInput:
+      type: object
+      required: [kind, target, shared]
+      properties:
+        kind: { $ref: "#/components/schemas/RepositoryCredentialKind" }
+        target: { type: string }
+        shared: { type: boolean }
+        username: { type: string }
+        secret: { type: string, writeOnly: true }
+        ssh_host_key:
+          type: string
+          writeOnly: true
+          description: Trusted SSH server public host key in OpenSSH algorithm and base64 format.
+    RepositoryCredential:
+      type: object
+      required: [id, kind, target, shared, public_key, created_at]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/RepositoryCredentialKind" }
+        target: { type: string }
+        shared: { type: boolean }
+        public_key: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }

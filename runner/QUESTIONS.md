@@ -1,0 +1,42 @@
+# Runner v1 questions
+
+- What is the request and response shape for blob ID allocation? The runner signs `POST /runner/v1/blobs` with the same authorization format, sends JSON `{size, sha256}`, and expects JSON `{blob_id}`. A supplied `fs.read.blob_id` skips allocation.
+- How is an omitted terminal `cwd` signed? The runner omits that field from the signed bytes when it is absent or empty.
+- What is the release handoff on 4426? The runner stops reconnecting, requests cancellation of active jobs and waits for an operator or service manager to replace and restart the binary. Download, rollout and rollback are outside this MVP.
+- How should `app` and the filesystem options be interpreted? `exec.run` interprets `app` as an optional relative directory. A nonzero exit code appears in a successful tool result after execution completes. The timeout and cancellation paths send SIGTERM to the process group and allow up to 10 seconds before SIGKILL. CPU, memory and network limits require the future execution sandbox. The station keeps assignment secrets out of subprocess environments. Process-group cancellation covers processes in that group while the runner is alive. Detached descendants and cleanup after an abrupt runner kill require a supervisor or sandbox.
+- What filesystem semantics should other writers follow? `fs.tree` uses worktree-relative paths, includes immediate children at depth 1, lists links without following them, and supports nested `.gitignore` rules inside the worktree. `fs.delete` removes directories recursively. `fs.write` replaces regular files atomically and serializes the hash check with other station mutations. A host editor modifying the same file between the hash check and replacement can still race the write.
+
+## Hub side (AiHub.Modules.Runners)
+
+- 4409: when a second connection authenticates for the same `runner_id`, the hub closes the OLDER connection with 4409 and accepts the new one (a half-open socket after a network drop must not lock the runner out). Is that the intended direction?
+- Metrics units: `ping.load` carries `cpu`/`mem` as 0..1 fractions and `disk_free` bytes, but `MetricPoint` wants `mem_used_bytes`, `disk_used_bytes`, plus totals. The hub returns `cpu_percent`, extra `mem_percent`, `disk_free_bytes`, `active_jobs`, and null `mem_used_bytes`/totals. Should the runner report totals (e.g. in `auth.host`)?
+- `GET /runners/{id}` is not in the OpenAPI contract but the task asks for it; implemented. `/runners/{id}/projects` returns an empty list under `runners.read` (the contract names `projects.runtime`, which the Projects module will own).
+- Permissions: SIGNALR.md says `/hubs/runners` needs `runners.read`, AUTHZ.md says `runners.metrics`. The hub requires `runners.read` to subscribe and joins the metrics group only when the caller also has `runners.metrics`.
+- Hub signing key: generated on first use and stored in `runners.hub_keys` (plaintext). Production should set `Runners:HubSigningKey` from a secret store. `release_signing_key` is generated the same way; nothing signs updates yet.
+- `install_command` is `aihub-station enroll --hub <url> --token <t> && aihub-station run` (template `Runners:InstallCommandTemplate`) until an installer script is published.
+- Gateway state (connections) is in-process: one API instance only. Multiple instances need a shared presence/dispatch bus.
+- Job secrets are kept in memory only (never persisted), so a hub restart loses them for jobs still queued.
+- `SupervisorSeconds` (5 s) bounds retry/backoff and lease-expiry reassignment latency; `MaxAttempts` (3) applies to retryable failures and lost leases.
+- Dev dispatch (`POST /runner-jobs`, `GET /runner-jobs/{id}`) is mapped only with `Runners:EnableDevDispatch=true` and needs owner-level `runners.dispatch`.
+
+## Projects module needs (2026-11-26)
+
+- `ping.load` also carries `mem_total`, `mem_used`, `disk_total`, `disk_used` (bytes); the hub stores them now (`runners.runners`), but `messages.schema.json`/PROTOCOL should list them.
+- **`docker.*` tools implemented in `aihub-station` (2b):** `docker.ps`, `docker.stats`, `docker.logs`, `docker.compose.up`, `docker.compose.action`, `docker.compose.down`, plus `docker.compose.logs` (not in TOOLS-station.md). Extra input fields beyond the contract: `worktree_id` (cwd = the worktree), `file` (compose file relative to it; run with `--project-directory .`), `timeout_s`, `services`, and for `docker.ps` the output adds `service`, `health`, `exit_code`; `docker.stats` accepts `compose_project` and then returns `mem_bytes` (sum) and `containers[]`. `docker.logs`/`docker.compose.logs` stream lines as `log` job events (`follow` runs until cancelled) instead of `stream.open{kind:"logs"}`. No shell is involved: ids, project and service names are validated, args go straight to the `docker` CLI (the station keeps only `PATH`, `HOME`, `DOCKER_*`). `docker.rm`, images, volumes, networks, `docker.exec`, `docker.compose.ls` are still missing.
+- `exec.run` new optional input `create_worktree` (bool) and `secret_env` (map env name -> job secret name); `fs.tree` skips `.git` and `.vcs` when `ignore_gitignored` is true. TOOLS-station.md should document them.
+
+## Step 3: `agent.cli` and `agent.revert` (2026-11-26)
+
+- **`agent.cli` input (additive to TOOLS-station.md):** `engine` also accepts `gemini`; `mode: agent|plan|ask`, `app?`, `secret_env: {ENV: secret_name}` (credentials only as job secrets, never argv/logs), `sandbox_read_only` (Codex/Gemini: no edits), `timeout_s`, `baseline_tree` (measure changes against an earlier run). The tool is `interactive`. **Output:** `session, summary, usage{input_tokens,output_tokens,cached_tokens,cost}, stopped?, baseline_tree, final_tree, files[{path,change,additions,deletions,unified_diff}]` (git worktrees only; changes are measured with temporary git trees, no commit/ref, the real index is untouched).
+- **New agent step `permission_request`** (`job.event kind=agent`, `data {request_id, tool, input}`; schema enum has no such step). The hub answers with `job.input {data: {type: "permission_decision", request_id, decision: "allow"|"deny", reason?}}`; a follow-up user message is `data {message}`.
+- **Per engine:**
+  - *Claude Code*: `claude -p --output-format stream-json --input-format stream-json --verbose --permission-prompt-tool stdio --permission-mode manual|plan`; the CLI's `control_request can_use_tool` is the permission hook (no hook script, no MCP server). Read-only tools are allowed locally, `ExitPlanMode` is denied after emitting the plan as a message, edits outside the worktree and any edit/Bash in plan/ask mode are denied locally; everything else goes to the hub. Modes: Agent = manual + hub rules, Plan = `--permission-mode plan`, Ask = Agent permission mode with `--disallowedTools Edit Write MultiEdit NotebookEdit Bash`. Mid-run follow-ups work (user message on stdin).
+  - *Codex*: `codex exec --json -s workspace-write|read-only`. `exec` has no approval callbacks, so "Ask" cannot pause it: the hub uses `read-only` when edits are `never` and otherwise relies on the workspace sandbox (no network). Real approvals would need `codex app-server`. Plan/Ask = `read-only` (plan adds a checklist instruction). No mid-run input.
+  - *Gemini* (`gemini --output-format stream-json --approval-mode auto_edit|plan`): headless cannot ask either; parser written from the CLI docs, untested against a real account here. `agy` (Antigravity) is not wired.
+- **`agent.revert {worktree_id, app?, baseline_tree, paths[]}`**: `git restore --source=<tree> --worktree` for paths that existed in the baseline, deletes the ones the agent added. Not in TOOLS-station.md.
+- CLI environment is cleared except `PATH HOME USER LOGNAME LANG LC_ALL TMPDIR SHELL XDG_* CODEX_HOME CLAUDE_CONFIG_DIR SSL_CERT_FILE`; binary overrides `AIHUB_AGENT_BIN_CLAUDE_CODE|CODEX|GEMINI` (used by the stub-CLI test).
+
+## Reconnect backoff (2026-11-27)
+
+- PROTOCOL.md says 1, 2, 4 ... 60 s. The station now retries 1, 2, 3, 3 ... s (+-20% jitter) for the first 120 s of an outage (a hub restart / `dotnet watch` reload), then grows 3, 6, 12, 24, 48, 60 s (30 s steps). Backoff resets once `ready` is received. 4401/4409/4426 handling is unchanged. Should PROTOCOL.md document the fast window?
+- Hub: online state is in-memory only (no DB "connected" flag), so a restarted hub cannot reject a runner as stale 4409. The hub now sends `pong` only after the heartbeat is persisted.

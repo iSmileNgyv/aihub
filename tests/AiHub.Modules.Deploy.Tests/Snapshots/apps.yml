@@ -1,0 +1,27 @@
+services:
+  web:
+    image: aihub-dpl-01-dpl-02:web
+    restart: unless-stopped
+    env_file:
+      - path: ./.aihub-app-web.env
+    ports:
+      - "127.0.0.1::3000"
+    networks:
+      default: {}
+      environment:
+        aliases: [app-e8ce232533f0ebacb66d8fe388737074]
+  api:
+    image: aihub-dpl-01-dpl-02:api
+    restart: unless-stopped
+    env_file:
+      - path: ./.aihub-app-api.env
+    ports:
+      - "127.0.0.1::8080"
+    networks:
+      default: {}
+      environment:
+        aliases: [app-057fdf52e73e70b21a7e45cc2343c3a6]
+networks:
+  environment:
+    external: true
+    name: aihub-dpl-01-net

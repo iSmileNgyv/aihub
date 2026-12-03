@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body { height: 100%; }
+  body { @apply bg-background text-on-background font-sans text-body-md antialiased; }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--color-accent); }
+  :has(> input:focus-visible), :has(> textarea:focus-visible) { border-color: var(--color-accent); }
+  input, select, textarea { min-width: 0; }
+}
+
+@utility toolbar {
+  @apply flex min-h-12 shrink-0 items-center gap-2 border-b border-outline-variant bg-surface px-4;
+}
+
+@utility icon-symbol {
+  font-family: var(--font-symbols);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: normal;
+  white-space: nowrap;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-panel-in {
+  animation: panel-in 160ms ease-out;
+}
+
+/* Honour the OS setting everywhere: no animated or transitioned motion (JS motion uses MotionConfig). */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

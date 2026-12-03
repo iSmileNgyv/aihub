@@ -1,0 +1,9 @@
+# Managed VPS (additive v1)
+
+A managed VPS belongs to one tenant and can serve multiple projects. Each associated project retains its code worktree and agent CLI on an operator-designated platform station. The VPS appears in Servers from the moment provisioning starts. Its separate outbound runner uses enrollment kind `vps_hand` and advertises exec, file and Docker tools only. Manual SSH connections remain supported.
+
+An operator provisions a dedicated Incus host runner (`vps_host`) and configures its tenant, runner ID and capacity. Host runner jobs `vps.create`, `vps.start`, `vps.stop`, `vps.delete` and `vps.status` are pinned to that host. Instance names are Hub-generated `ah-<lowercase ULID>`. Create takes name, CPU, MiB and GiB limits and cloud-init via job secret. All jobs return `{status}` with `running`, `stopped`, or `missing`. Replays converge on the desired state. Hosts do not execute ordinary station jobs.
+
+`GET /vps` returns plans and tenant-owned instances. `POST /vps` provisions a named server without a project. Project creation and runtime settings select the VPS by its stable ID. `POST /vps/{vps_id}/actions` schedules start, stop, delete, or status. A pending job blocks subsequent actions. Deletion revokes guest enrollment and runner identity. Plans and slot limits are operator configuration per tenant.
+
+The agent run gets only its pinned VPS runner ID. The station exposes `server.exec`, `server.read_file`, and `server.write_file` (transport-safe underscore names on MCP). A run-local broker issues the usual task permission event. The Hub applies existing Allow/Ask/Never, verifies the project still selects that tenant-owned VPS, then dispatches a pinned guest job and returns its result over the signed-job session. Plan/Ask accept reads only. Docker commands use exec. No platform model or repository credentials are sent to the guest.

@@ -1,0 +1,178 @@
+@theme {
+  --animate-caret-blink: caret-blink 1.2s ease-out infinite;
+  @keyframes caret-blink { 0%, 70%, 100% { opacity: 1; } 20%, 50% { opacity: 0; } }
+  --color-background: #0B0C0E;
+  --color-raised: #0D0E10;
+  --color-raised-alt: #0F1012;
+  --color-panel: #111214;
+  --color-control: #16181B;
+  --color-control-hover: #1E2126;
+  --color-line: #1C1E22;
+  --color-panel-border: #22252A;
+  --color-control-border: #2A2D33;
+  --color-border-hover: #3A3F48;
+  --color-text: #E6E7EA;
+  --color-muted: #9298A3;
+  --color-dim: #7F858F;
+  --color-accent: #5B6CFF;
+  --color-accent-hover: #6E7DFF;
+  --color-accent-soft: #C3CDFF;
+  --color-accent-link: #9AABFF;
+  --color-accent-tint: #1E2233;
+  --color-accent-border: #343A66;
+  --color-paper: #FFFFFF;
+  --color-success: #3FB68B;
+  --color-on-success: #0B0C0E;
+  --color-success-container: #13201B;
+  --color-on-success-container: #9BE3C4;
+  --color-warning: #E5A54B;
+  --color-on-warning: #0B0C0E;
+  --color-warning-container: #221D12;
+  --color-on-warning-container: #F3C987;
+  --color-danger: #F0616D;
+  --color-danger-tint: #22161A;
+  --color-danger-soft: #FFB3BC;
+  --color-violet: #B79CFF;
+  --color-overlay: #000000;
+  --radius-panel: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --text-headline-lg: 22px;
+  --text-headline-lg--line-height: 28px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-md: 16px;
+  --text-headline-md--line-height: 22px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-sm: 14px;
+  --text-headline-sm--line-height: 20px;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-sm--letter-spacing: -0.1px;
+  --text-body-lg: 14px;
+  --text-body-lg--line-height: 21px;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-md: 13px;
+  --text-body-md--line-height: 19px;
+  --text-body-md--font-weight: 400;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 17px;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--font-weight: 500;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 400;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--font-weight: 400;
+  --text-mono-sm--letter-spacing: 0px;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-symbols: "Material Symbols Outlined";
+}
+
+@theme inline {
+  --color-primary: var(--color-accent-link);
+  --color-on-primary: var(--color-background);
+  --color-primary-container: var(--color-accent);
+  --color-on-primary-container: var(--color-paper);
+  --color-primary-tint: var(--color-accent-tint);
+  --color-on-primary-tint: var(--color-accent-soft);
+  --color-secondary: var(--color-muted);
+  --color-on-secondary: var(--color-background);
+  --color-secondary-container: var(--color-control);
+  --color-on-secondary-container: var(--color-text);
+  --color-error: var(--color-danger);
+  --color-on-error: var(--color-background);
+  --color-error-container: var(--color-danger-tint);
+  --color-on-error-container: var(--color-danger-soft);
+  --color-on-background: var(--color-text);
+  --color-surface: var(--color-panel);
+  --color-surface-dim: var(--color-background);
+  --color-surface-bright: var(--color-control-hover);
+  --color-surface-container-lowest: var(--color-raised);
+  --color-surface-container-low: var(--color-raised-alt);
+  --color-surface-container: var(--color-control);
+  --color-surface-container-high: var(--color-control-hover);
+  --color-surface-container-highest: var(--color-control-border);
+  --color-on-surface: var(--color-text);
+  --color-on-surface-variant: var(--color-muted);
+  --color-outline: var(--color-dim);
+  --color-outline-variant: var(--color-panel-border);
+  --color-inverse-surface: var(--color-text);
+  --color-inverse-on-surface: var(--color-background);
+  --color-terminal: var(--color-raised);
+  --color-terminal-text: var(--color-text);
+}
+
+:root { color-scheme: dark; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #F4F6FA;
+  --color-raised: #FAFBFE;
+  --color-raised-alt: #EDF1F8;
+  --color-panel: #FFFFFF;
+  --color-control: #F0F2F8;
+  --color-control-hover: #E2E7F1;
+  --color-line: #D8DFEB;
+  --color-panel-border: #D2DAE8;
+  --color-control-border: #C5CFDF;
+  --color-border-hover: #9BAAC0;
+  --color-text: #1B2436;
+  --color-muted: #49566D;
+  --color-dim: #58677F;
+  --color-accent: #4354DB;
+  --color-accent-hover: #3444C5;
+  --color-accent-soft: #3343B5;
+  --color-accent-link: #3243BC;
+  --color-accent-tint: #E8ECFF;
+  --color-accent-border: #BEC9F5;
+  --color-success: #19734F;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E0F4E9;
+  --color-on-success-container: #135438;
+  --color-warning: #865309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFF2D9;
+  --color-on-warning-container: #603B03;
+  --color-danger: #B3263B;
+  --color-danger-tint: #FCE9ED;
+  --color-danger-soft: #9C2436;
+  --color-violet: #6335AE;
+}
+
+/* shadcn/ui semantic aliases (Phase 1). They point at the existing tokens above so dark/light switch
+   automatically. `primary`, `secondary`, `accent` and `muted` keep their existing meaning here
+   (see AGENTS.md); shadcn components use bg-accent (brand) and bg-control-hover (neutral hover). */
+@theme inline {
+  --color-foreground: var(--color-text);
+  --color-card: var(--color-panel);
+  --color-card-foreground: var(--color-text);
+  --color-popover: var(--color-raised-alt);
+  --color-popover-foreground: var(--color-text);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent-foreground: var(--color-paper);
+  --color-border: var(--color-panel-border);
+  --color-input: var(--color-control-border);
+  --color-ring: var(--color-dim);
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-danger-soft);
+}

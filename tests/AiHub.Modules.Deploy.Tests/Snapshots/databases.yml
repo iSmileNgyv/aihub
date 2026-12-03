@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    env_file: [./.aihub-database-db.env]
+    networks: [environment]
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  cache:
+    image: redis:7
+    restart: unless-stopped
+    env_file: [./.aihub-database-cache.env]
+    networks: [environment]
+    volumes: [cache-data:/data]
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  mysql:
+    image: mysql:8
+    restart: unless-stopped
+    env_file: [./.aihub-database-mysql.env]
+    networks: [environment]
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    env_file: [./.aihub-database-mongo.env]
+    networks: [environment]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    env_file: [./.aihub-database-sql.env]
+    networks: [environment]
+    volumes: [sql-data:/var/opt/mssql]
+volumes:
+  db-data:
+    name: aihub-dpl-01-db-data
+  cache-data:
+    name: aihub-dpl-01-cache-data
+  mysql-data:
+    name: aihub-dpl-01-mysql-data
+  mongo-data:
+    name: aihub-dpl-01-mongo-data
+  sql-data:
+    name: aihub-dpl-01-sql-data
+networks:
+  environment:
+    external: true
+    name: aihub-dpl-01-net

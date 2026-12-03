@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AiHub.BuildingBlocks\AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\AiHub.Modules.Plugins.Contracts\AiHub.Modules.Plugins.Contracts.csproj" />
+    <ProjectReference Include="../../Tasks/AiHub.Modules.Tasks.Contracts/AiHub.Modules.Tasks.Contracts.csproj" />
+    <ProjectReference Include="../../Projects/AiHub.Modules.Projects.Contracts/AiHub.Modules.Projects.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AiHub.Modules.Plugins.Tests" />
+  </ItemGroup>
+</Project>

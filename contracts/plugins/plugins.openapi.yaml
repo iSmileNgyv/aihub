@@ -1,0 +1,266 @@
+openapi: 3.1.0
+info:
+  title: AI Hub Plugins API
+  version: "1.0.0"
+  description: |
+    Plugin-lərin quraşdırılması, aktivləşdirilməsi, ayarları, action-ları və audit. Əsas API-dən ayrıdır
+    (`api/openapi-v1.yaml` bu faylı bilmir). Xətalar RFC 9457 ProblemDetails, validasiya 422 + `errors` (snake_case).
+    Həssas action 428 `step_up_required` qaytarır (başlıqlar `X-Two-Factor-Challenge`, `X-Two-Factor-Code`).
+servers:
+  - url: https://ai.iso.com.az/api/v1
+security:
+  - oidc: []
+  - apiKey: []
+tags:
+  - name: Plugins
+paths:
+  /plugins:
+    get:
+      operationId: listPlugins
+      tags: [Plugins]
+      summary: Tenant-ın plugin-ləri (plugins.read)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/Plugin" } } } } } } }
+    post:
+      operationId: installPlugin
+      tags: [Plugins]
+      summary: Manifest URL ilə quraşdır (plugins.manage). Cavabda signing_secret bir dəfə.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [manifest_url], properties: { manifest_url: { type: string, format: uri } } } } }
+      responses:
+        "201": { description: Quraşdırıldı, content: { application/json: { schema: { $ref: "#/components/schemas/PluginInstalled" } } } }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /plugins/{install_id}:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    get:
+      operationId: getPlugin
+      tags: [Plugins]
+      summary: Plugin və manifest (plugins.read)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PluginDetail" } } } }
+        "404": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: uninstallPlugin
+      tags: [Plugins]
+      summary: Sil (plugins.manage)
+      responses:
+        "204": { description: Silindi }
+  /plugins/{install_id}/enabled:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    put:
+      operationId: setPluginEnabled
+      tags: [Plugins]
+      summary: Tenant üzrə aktiv/passiv (plugins.manage)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/EnabledBody" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Plugin" } } } }
+  /plugins/{install_id}/refresh:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    post:
+      operationId: refreshPluginManifest
+      tags: [Plugins]
+      summary: Manifesti yenidən yüklə (plugins.manage); id eyni olmalıdır
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Plugin" } } } }
+  /plugins/{install_id}/signing-secret:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    post:
+      operationId: rotatePluginSigningSecret
+      tags: [Plugins]
+      summary: İmza açarını yenilə (plugins.manage); yeni açar bir dəfə
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [signing_secret], properties: { signing_secret: { type: string } } } } } }
+  /plugins/{install_id}/settings:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    get:
+      operationId: getPluginSettings
+      tags: [Plugins]
+      summary: Tenant ayarları (plugins.read); secret-lər qaytarılmır
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PluginSettings" } } } }
+    put:
+      operationId: putPluginSettings
+      tags: [Plugins]
+      summary: Tenant ayarlarını yaz (plugins.manage). Secret üçün null/yoxluq = dəyişmir, "" = silir.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SettingsBody" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PluginSettings" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /plugins/{install_id}/audit:
+    parameters: [{ $ref: "#/components/parameters/InstallId" }]
+    get:
+      operationId: listPluginAudit
+      tags: [Plugins]
+      summary: Hook çatdırılmaları, ayar dəyişiklikləri, action-lar (plugins.manage)
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+        - { name: kind, in: query, schema: { type: string, enum: [hook, settings, admin, action] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/AuditEntry" } } } } } } }
+  /projects/{project_id}/plugins:
+    parameters: [{ $ref: "#/components/parameters/ProjectId" }]
+    get:
+      operationId: listProjectPlugins
+      tags: [Plugins]
+      summary: Layihədə plugin-lər və aktivlik (projects.read)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/ProjectPlugin" } } } } } } }
+  /projects/{project_id}/plugins/{install_id}:
+    parameters: [{ $ref: "#/components/parameters/ProjectId" }, { $ref: "#/components/parameters/InstallId" }]
+    put:
+      operationId: setProjectPluginEnabled
+      tags: [Plugins]
+      summary: Layihədə aktiv/passiv (projects.update); tenant-da aktiv olmalıdır
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/EnabledBody" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ProjectPlugin" } } } }
+  /projects/{project_id}/plugins/{install_id}/settings:
+    parameters: [{ $ref: "#/components/parameters/ProjectId" }, { $ref: "#/components/parameters/InstallId" }]
+    get:
+      operationId: getProjectPluginSettings
+      tags: [Plugins]
+      summary: Layihə ayarları və effektiv dəyərlər (projects.read)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PluginSettings" } } } }
+    put:
+      operationId: putProjectPluginSettings
+      tags: [Plugins]
+      summary: Layihə ayarları (projects.update); yalnız x-project=any|tighten sahələri, tighten yalnız sərtləşdirir
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SettingsBody" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PluginSettings" } } } }
+        "422": { $ref: "#/components/responses/Problem" }
+  /projects/{project_id}/plugin-actions:
+    parameters: [{ $ref: "#/components/parameters/ProjectId" }]
+    get:
+      operationId: listPluginActions
+      tags: [Plugins]
+      summary: UI slotu üçün action düymələri (projects.read)
+      parameters:
+        - { name: scope, in: query, schema: { type: string, enum: [project, task] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: "#/components/schemas/PluginActionView" } } } } } } }
+  /projects/{project_id}/plugin-actions/{install_id}/{action_key}/invoke:
+    parameters: [{ $ref: "#/components/parameters/ProjectId" }, { $ref: "#/components/parameters/InstallId" }, { name: action_key, in: path, required: true, schema: { type: string } }]
+    post:
+      operationId: invokePluginAction
+      tags: [Plugins]
+      summary: Action-ı çağır (projects.update və ya delegable action üçün plugins.actions.invoke). sensitive → 428 step_up_required; grant_ttl_seconds ərzində təkrar sorğulmur.
+      requestBody:
+        content: { application/json: { schema: { type: object, properties: { task_id: { type: string }, input: { type: object, additionalProperties: true } } } } }
+      responses:
+        "200": { description: Plugin cavabı, content: { application/json: { schema: { type: object, additionalProperties: true } } } }
+        "428": { $ref: "#/components/responses/StepUp" }
+        "502": { $ref: "#/components/responses/Problem" }
+components:
+  securitySchemes:
+    oidc: { type: openIdConnect, openIdConnectUrl: "https://auth.iso.com.az/realms/iso/.well-known/openid-configuration" }
+    apiKey: { type: http, scheme: bearer }
+  parameters:
+    InstallId: { name: install_id, in: path, required: true, schema: { type: string, pattern: "^plg_" } }
+    ProjectId: { name: project_id, in: path, required: true, schema: { type: string } }
+  responses:
+    Problem: { description: Xəta, content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } } }
+    StepUp:
+      description: İkinci faktor tələb olunur
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+      headers:
+        X-Two-Factor-Challenge: { schema: { type: string } }
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        code: { type: string }
+        errors: { type: object, additionalProperties: { type: array, items: { type: string } } }
+    EnabledBody: { type: object, required: [enabled], properties: { enabled: { type: boolean } } }
+    SettingsBody:
+      type: object
+      required: [values]
+      properties: { values: { type: object, additionalProperties: true } }
+    PluginSettings:
+      type: object
+      required: [schema, values, secrets_set]
+      properties:
+        schema: { type: object, additionalProperties: true, description: Manifestdəki JSON Schema }
+        values: { type: object, additionalProperties: true, description: Bu səviyyənin secret-siz dəyərləri }
+        effective: { type: object, additionalProperties: true, description: "Layihə üçün: tenant+layihə birləşmiş secret-siz dəyərlər" }
+        secrets_set: { type: array, items: { type: string } }
+        editable_keys: { type: array, items: { type: string }, description: Bu səviyyədə dəyişdirilə bilən sahələr }
+    Plugin:
+      type: object
+      required: [id, plugin_id, name, version, enabled, installed_at]
+      properties:
+        id: { type: string }
+        plugin_id: { type: string }
+        name: { type: string }
+        version: { type: string }
+        publisher: { type: string }
+        enabled: { type: boolean }
+        manifest_url: { type: string }
+        hooks: { type: array, items: { type: string } }
+        has_actions: { type: boolean }
+        has_settings: { type: boolean }
+        installed_at: { type: string, format: date-time }
+    PluginInstalled:
+      allOf:
+        - { $ref: "#/components/schemas/Plugin" }
+        - { type: object, required: [signing_secret], properties: { signing_secret: { type: string, description: Yalnız bir dəfə göstərilir } } }
+    PluginManifest:
+      type: object
+      additionalProperties: true
+      properties:
+        workspace:
+          type: object
+          properties:
+            tracked_paths:
+              type: array
+              items: { type: string }
+    PluginDetail:
+      allOf:
+        - { $ref: "#/components/schemas/Plugin" }
+        - { type: object, required: [manifest], properties: { manifest: { $ref: "#/components/schemas/PluginManifest" } } }
+    ProjectPlugin:
+      type: object
+      required: [install_id, plugin_id, name, tenant_enabled, enabled]
+      properties:
+        install_id: { type: string }
+        plugin_id: { type: string }
+        name: { type: string }
+        tenant_enabled: { type: boolean }
+        enabled: { type: boolean }
+    PluginActionView:
+      type: object
+      required: [install_id, plugin_id, key, label, scope, sensitive]
+      properties:
+        install_id: { type: string }
+        plugin_id: { type: string }
+        key: { type: string }
+        label: { type: string }
+        icon: { type: string }
+        scope: { type: string, enum: [project, task] }
+        sensitive: { type: boolean }
+        grant_ttl_seconds: { type: integer }
+        input_schema: { type: object, additionalProperties: true }
+    AuditEntry:
+      type: object
+      required: [id, kind, action, created_at]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [hook, settings, admin, action] }
+        action: { type: string, description: "Hook üçün hadisə adı; digərləri üçün əməliyyat" }
+        project_id: { type: [string, "null"] }
+        actor: { type: [string, "null"] }
+        status: { type: [string, "null"], description: "Hook: ok|denied|reverted|timeout|error" }
+        decision: { type: [string, "null"] }
+        reason: { type: [string, "null"] }
+        attempt: { type: [integer, "null"] }
+        duration_ms: { type: [integer, "null"] }
+        idempotency_key: { type: [string, "null"] }
+        detail: { type: [object, "null"], additionalProperties: true }
+        created_at: { type: string, format: date-time }

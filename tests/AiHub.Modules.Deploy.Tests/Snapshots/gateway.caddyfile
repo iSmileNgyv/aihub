@@ -1,0 +1,9 @@
+:8080 {
+  redir /api /api/ 308
+  handle_path /api/* {
+    reverse_proxy app-057fdf52e73e70b21a7e45cc2343c3a6:8080
+  }
+  handle {
+    reverse_proxy app-e8ce232533f0ebacb66d8fe388737074:3000
+  }
+}

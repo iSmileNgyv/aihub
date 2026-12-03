@@ -1,0 +1,8 @@
+**
+!browser-runner/
+!browser-runner/package.json
+!browser-runner/package-lock.json
+!browser-runner/*.mjs
+!contracts/
+!contracts/project/
+!contracts/project/ui-test.schema.json

@@ -1,0 +1,10 @@
+name: Node demo home
+start: /
+steps:
+  - action: expect_url
+    path: /
+  - action: expect_visible
+    selector: {role: link, name: Home}
+  - action: expect_text
+    selector: {css: title}
+    text: Node.js Getting Started on Heroku

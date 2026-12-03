@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai.iso.com.az/schemas/plugin/v1/extension-points.json",
+  "title": "Plugin genişlənmə nöqtələri v1",
+  "description": "Plugin manifestinə (../plugin/manifest.schema.json) əlavə olunan ümumi genişlənmə nöqtələri. Platformada müştəriyə xas heç nə yoxdur; müştəri ehtiyacı yalnız bu nöqtələrdən keçir.",
+  "$defs": {
+    "endpoint": {
+      "type": "object", "required": ["base_url"], "additionalProperties": false,
+      "description": "Plugin kənarda işləyir. Hook/action/deploy üçün nisbi url-lər bu base_url-ə əlavə olunur.",
+      "properties": {
+        "base_url": { "type": "string", "format": "uri" },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Hər çağırışa əlavə başlıqlar; {settings.x} və {secrets.x} yer tutucuları." }
+      }
+    },
+    "hook": {
+      "type": "object", "required": ["event", "url"], "additionalProperties": false,
+      "properties": {
+        "event": { "enum": ["agent.run.before", "task.preview.before", "agent.command.before", "agent.file.before_write", "agent.file.after_write", "task.started", "task.finished", "pr.opened", "pr.merged", "deploy.before", "deploy.after", "project.added"] },
+        "url": { "type": "string", "description": "endpoint.base_url-ə nisbi yol." },
+        "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 30000, "default": 3000 },
+        "failure_mode": { "enum": ["fail_closed", "fail_open"], "default": "fail_closed", "description": "Yalnız qərar verən hook-larda (agent.run.before, task.preview.before, agent.command.before, agent.file.*, deploy.before) təsir edir; qalanları həmişə fail_open-dir." },
+        "retries": { "type": "integer", "minimum": 0, "maximum": 2, "default": 0, "description": "Yalnız şəbəkə xətası və 5xx-də; eyni Idempotency-Key ilə." },
+        "match": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "paths": { "type": "array", "items": { "type": "string" }, "description": "agent.file.* üçün glob (*, **); boşdursa hamısı." } }
+        }
+      }
+    },
+    "agent_tool_server": {
+      "type": "object", "required": ["key", "mcp"], "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+        "mcp": {
+          "type": "object", "required": ["url"], "additionalProperties": false,
+          "properties": {
+            "url": { "type": "string", "format": "uri" },
+            "run_context": { "type": "boolean", "default": false, "description": "Attach an encrypted, authenticated X-AiHub-Run context for this installation and agent run." },
+            "tools": { "type": "array", "items": { "type": "string" }, "description": "Boşdursa serverin bütün alətləri." },
+            "headers": { "type": "object", "additionalProperties": { "type": "string" }, "description": "{secrets.x} yer tutucuları agent-ə yalnız station-a job secret kimi gedir." }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "object", "required": ["key", "label", "scope", "url"], "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" },
+        "label": { "type": "string" },
+        "icon": { "type": "string" },
+        "scope": { "enum": ["project", "task"] },
+        "url": { "type": "string" },
+        "delegable": { "type": "boolean", "default": false, "description": "Also permit users with plugins.actions.invoke to call this action." },
+        "task_changes": { "type": "boolean", "default": false, "description": "Task actions can request the caller's bounded immutable submitted changes." },
+        "input_schema": { "type": "object", "description": "Optional JSON Schema for the action input form." },
+        "sensitive": { "type": "boolean", "default": false, "description": "true: step-up 2FA (428) tələb olunur." },
+        "grant_ttl_seconds": { "type": "integer", "minimum": 0, "maximum": 86400, "description": "sensitive üçün: uğurlu step-up-dan sonra istifadəçi×layihə×action üzrə bu müddət təkrar 2FA soruşulmur." },
+        "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 120000, "default": 15000 }
+      }
+    },
+    "resource_type": {
+      "type": "object", "required": ["key", "label", "process_url"], "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "process_url": { "type": "string", "pattern": "^/[^/]" },
+        "read_url": { "type": "string", "pattern": "^/[^/]" }
+      }
+    },
+    "deploy_target": {
+      "type": "object", "required": ["type", "label", "url"], "additionalProperties": false,
+      "description": "Deploy modulu bu tipi plugin-ə həvalə edir: environment.target_id = \"plugin:<type>\". Sorğu gövdəsi aktor kontekstini daşıyır (user_id, actor_is_admin, task_id?, changes?, input?) - bax PLUGINS.md.",
+      "properties": {
+        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+        "label": { "type": "string" },
+        "url": { "type": "string" },
+        "timeout_ms": { "type": "integer", "minimum": 1000, "maximum": 3600000, "default": 600000 }
+      }
+    },
+    "agent_instruction": {
+      "type": "object", "required": ["key", "text"], "additionalProperties": false,
+      "properties": { "key": { "type": "string" }, "text": { "type": "string", "maxLength": 20000, "description": "Agent promptunun sonuna əlavə olunur." } }
+    },
+    "settings": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "type": "object",
+          "description": "JSON Schema (type, required, enum, minimum, maximum, minLength, maxLength, pattern, properties, items). Xüsusi açarlar: secret:true (şifrəli saxlanır, geri qaytarılmır); x-project: none|any|tighten (layihə səviyyəsində dəyişmə; default none); x-stricter: higher|lower|true|false|subset|later (tighten istiqaməti; default tipə görə)."
+        }
+      }
+    }
+  }
+}

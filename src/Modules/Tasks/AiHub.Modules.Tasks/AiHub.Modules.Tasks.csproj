@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../AiHub.BuildingBlocks/AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="../AiHub.Modules.Tasks.Contracts/AiHub.Modules.Tasks.Contracts.csproj" />
+    <ProjectReference Include="../../Agents/AiHub.Modules.Agents.Contracts/AiHub.Modules.Agents.Contracts.csproj" />
+    <ProjectReference Include="../../Models/AiHub.Modules.Models.Contracts/AiHub.Modules.Models.Contracts.csproj" />
+    <ProjectReference Include="../../Approvals/AiHub.Modules.Approvals.Contracts/AiHub.Modules.Approvals.Contracts.csproj" />
+    <ProjectReference Include="../../Plugins/AiHub.Modules.Plugins.Contracts/AiHub.Modules.Plugins.Contracts.csproj" />
+    <ProjectReference Include="../../Projects/AiHub.Modules.Projects.Contracts/AiHub.Modules.Projects.Contracts.csproj" />
+    <ProjectReference Include="../../Repos/AiHub.Modules.Repos.Contracts/AiHub.Modules.Repos.Contracts.csproj" />
+    <ProjectReference Include="../../Resources/AiHub.Modules.Resources.Contracts/AiHub.Modules.Resources.Contracts.csproj" />
+    <ProjectReference Include="../../Runners/AiHub.Modules.Runners.Contracts/AiHub.Modules.Runners.Contracts.csproj" />
+    <ProjectReference Include="../../Tenancy/AiHub.Modules.Tenancy.Contracts/AiHub.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../WorkItems/AiHub.Modules.WorkItems.Contracts/AiHub.Modules.WorkItems.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AiHub.Wolverine.Generated" />
+    <InternalsVisibleTo Include="AiHub.Modules.Tasks.Tests" />
+  </ItemGroup>
+</Project>

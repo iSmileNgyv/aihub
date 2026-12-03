@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" />
+    <PackageReference Include="WolverineFx.Postgresql" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AiHub.ArchitectureTests" />
+    <InternalsVisibleTo Include="AiHub.Modules.Projects.Tests" />
+    <EmbeddedResource Include="Notifications/Schema.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AiHub.BuildingBlocks\AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\AiHub.ServiceDefaults\AiHub.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\Modules\Tenancy\AiHub.Modules.Tenancy\AiHub.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../Modules/Agents/AiHub.Modules.Agents/AiHub.Modules.Agents.csproj" />
+    <ProjectReference Include="../Modules/Models/AiHub.Modules.Models/AiHub.Modules.Models.csproj" />
+    <ProjectReference Include="../Modules/Runners/AiHub.Modules.Runners/AiHub.Modules.Runners.csproj" />
+    <ProjectReference Include="../Modules/Projects/AiHub.Modules.Projects/AiHub.Modules.Projects.csproj" />
+    <ProjectReference Include="../Modules/Repos/AiHub.Modules.Repos/AiHub.Modules.Repos.csproj" />
+    <ProjectReference Include="../Modules/Tasks/AiHub.Modules.Tasks/AiHub.Modules.Tasks.csproj" />
+    <ProjectReference Include="../Modules/Tests/AiHub.Modules.Tests/AiHub.Modules.Tests.csproj" />
+    <ProjectReference Include="../Modules/Deploy/AiHub.Modules.Deploy/AiHub.Modules.Deploy.csproj" />
+    <ProjectReference Include="../Modules/WorkItems/AiHub.Modules.WorkItems/AiHub.Modules.WorkItems.csproj" />
+    <ProjectReference Include="../Modules/Resources/AiHub.Modules.Resources/AiHub.Modules.Resources.csproj" />
+    <ProjectReference Include="../Modules/Plugins/AiHub.Modules.Plugins/AiHub.Modules.Plugins.csproj" />
+    <ProjectReference Include="../Modules/Approvals/AiHub.Modules.Approvals/AiHub.Modules.Approvals.csproj" />
+  </ItemGroup>
+</Project>

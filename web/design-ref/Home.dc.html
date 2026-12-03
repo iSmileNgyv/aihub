@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0E}
+a{color:#9AABFF}a:hover{color:#C3CDFF}
+.pg{font-family:Inter,system-ui,sans-serif;color:#E6E7EA;background:#0B0C0E;font-size:13px;line-height:1.45;min-height:100vh}
+.pg *{box-sizing:border-box}
+.pg button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.muted{color:#9298A3}
+.dim{color:#7F858F}
+.btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid #2A2D33;background:#16181B;color:#E6E7EA;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#1E2126;color:#fff}
+.btn-p{background:#5B6CFF;border-color:#5B6CFF;color:#fff}
+.btn-p:hover{background:#6E7DFF;color:#fff}
+.btn-g{background:transparent;border-color:transparent;color:#B9BEC7}
+.btn-g:hover{background:#1A1C20}
+.card{background:#111214;border:1px solid #22252A;border-radius:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;background:#16181B;border:1px solid #2A2D33;font-size:11px;color:#C4C8CF;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.sec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7F858F}
+.pulse{animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.3}}
+.sc{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit;text-align:left}
+.sc:hover{border-color:#3A3F48;color:inherit}
+.pick{height:30px;padding:0 10px;border-radius:8px;border:1px solid #2A2D33;background:#16181B;display:inline-flex;align-items:center;gap:7px;font-size:12.5px}
+.pick:hover{background:#1E2126}
+.menu{position:absolute;bottom:38px;left:0;z-index:30;min-width:240px;padding:6px;background:#131417;border:1px solid #2A2D33;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:2px}
+.mi{height:32px;border:0;border-radius:6px;padding:0 10px;display:flex;align-items:center;gap:8px;text-align:left;font-size:12.5px;background:transparent}
+.mi:hover{background:#1A1D2B}
+.tab{height:32px;padding:0 12px;border-radius:8px;border:1px solid transparent;font-size:12.5px;font-weight:500;background:transparent}
+.ex{display:flex;gap:14px;padding:16px;text-align:left;align-items:flex-start}
+.ex:hover{border-color:#3A3F48}
+</style>
+</helmet>
+<div class="pg">
+  <header style="display: flex; align-items: center; gap: 14px; padding: 0 24px; min-height: 56px; border-bottom: 1px solid #1C1E22; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 26px; height: 26px; border-radius: 7px; background: #5B6CFF; display: flex; align-items: center; justify-content: center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+      </div>
+      <span style="font-weight: 600; font-size: 14px">[PLATFORM NAME]</span>
+    </div>
+    <button class="btn btn-g" style="margin-left: 8px">Personal workspace
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <div style="flex: 1"></div>
+    <button class="btn" style="width: 240px; justify-content: space-between; color: #8B909A">
+      <span style="display: inline-flex; gap: 7px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search everything…</span>
+      <span class="mono" style="font-size: 11px">⌘K</span>
+    </button>
+    <button class="btn" aria-label="Notifications" style="position: relative; width: 32px; padding: 0; justify-content: center">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
+      <span style="position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; border-radius: 8px; background: #F0616D; color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px">{{ attnCount }}</span>
+    </button>
+    <div style="width: 30px; height: 30px; border-radius: 50%; background: #2B2F57; color: #C3CDFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 11px">IN</div>
+  </header>
+
+  <main style="max-width: 1160px; margin: 0 auto; padding: 28px 24px 72px; display: flex; flex-direction: column; gap: 30px">
+
+    <!-- solution shortcuts -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px">
+      <a class="card sc" href="Main.dc.html" style="border-color: #343A66">
+        <span style="width: 34px; height: 34px; border-radius: 9px; background: #5B6CFF; flex: none; display: inline-flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <span style="font-weight: 600">Code</span>
+          <span class="dim" style="font-size: 12px; display: flex; gap: 6px; align-items: center"><span class="dot pulse" style="background: #3FB68B"></span>6 projects · {{ agentsRunning }} agents working</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9298A3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <sc-for list="{{ soon }}" as="so" hint-placeholder-count="3">
+        <button class="card sc" onClick="{{ so.toggle }}">
+          <span style="width: 34px; height: 34px; border-radius: 9px; background: #1A1C20; border: 1px solid #2A2D33; flex: none; display: inline-flex; align-items: center; justify-content: center; color: {{ so.tint }}; font-weight: 700">{{ so.ini }}</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-weight: 600">{{ so.name }}</span>
+            <span class="dim" style="font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ so.desc }}</span>
+          </span>
+          <span class="chip" style="{{ so.style }}">{{ so.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <!-- hero + prompt -->
+    <section style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 18px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+        <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.02em">What do you want to get done?</h1>
+        <span class="muted" style="font-size: 14px">Describe it in your own words. The agent plans it, works on your server and shows you every step.</span>
+      </div>
+      <div style="width: 100%; max-width: 860px; position: relative">
+        <div class="card" style="padding: 14px 14px 10px; border-color: #2E3240; background: #111214; box-shadow: 0 20px 60px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 10px">
+          <label>
+            <span style="position: absolute; left: -9999px">Describe the task</span>
+            <textarea rows="4" placeholder="Describe what you want to get done, be pretty detailed…" style="width: 100%; resize: none; border: 0; outline: 0; background: transparent; color: #E6E7EA; font: 15px/1.5 Inter, sans-serif">{{ prompt }}</textarea>
+          </label>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <span style="position: relative">
+              <button class="pick" onClick="{{ openAgent }}">
+                <span class="dot" style="background: {{ agentTint }}"></span>{{ agentName }}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{ mAgent }}" hint-placeholder-val="{{ false }}">
+                <div class="menu">
+                  <sc-for list="{{ agentOpts }}" as="o" hint-placeholder-count="4">
+                    <button class="mi" onClick="{{ o.pick }}"><span class="dot" style="background: {{ o.tint }}"></span><span style="flex: 1">{{ o.label }}</span><span class="dim" style="font-size: 11px">{{ o.meta }}</span><span style="color: #9AABFF; width: 12px">{{ o.check }}</span></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </span>
+            <span style="position: relative">
+              <button class="pick" onClick="{{ openMode }}">
+                <span class="dim" style="font-size: 11.5px">Mode</span>{{ modeName }}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{ mMode }}" hint-placeholder-val="{{ false }}">
+                <div class="menu" style="min-width: 300px">
+                  <sc-for list="{{ modeOpts }}" as="o" hint-placeholder-count="3">
+                    <button class="mi" onClick="{{ o.pick }}" style="height: auto; padding: 8px 10px; align-items: flex-start"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ o.label }}</span><span class="dim" style="font-size: 11.5px">{{ o.desc }}</span></span><span style="color: #9AABFF; width: 12px">{{ o.check }}</span></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </span>
+            <span style="position: relative">
+              <button class="pick" onClick="{{ openProject }}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
+                {{ projectName }}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{ mProject }}" hint-placeholder-val="{{ false }}">
+                <div class="menu">
+                  <sc-for list="{{ projectOpts }}" as="o" hint-placeholder-count="4">
+                    <button class="mi" onClick="{{ o.pick }}"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ o.tint }}"></span><span style="flex: 1">{{ o.label }}</span><span class="dim" style="font-size: 11px">{{ o.meta }}</span><span style="color: #9AABFF; width: 12px">{{ o.check }}</span></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </span>
+            <button class="pick" aria-label="Attach files" style="width: 30px; padding: 0; justify-content: center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.3 3.3 0 014.7 4.7L10.2 18.7a1.7 1.7 0 01-2.4-2.4L15.5 8.6"></path></svg>
+            </button>
+            <div style="flex: 1"></div>
+            <button class="btn" aria-label="Dictate" style="width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg>
+            </button>
+            <button class="btn btn-p" aria-label="Start" onClick="{{ send }}" style="width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; {{ sendStyle }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 10px; background: #12142A; border: 1px solid #2A3060; font-size: 12.5px; flex-wrap: wrap">
+            <span class="dot pulse" style="background: #9AABFF"></span>
+            <span style="flex: 1; min-width: 240px">{{ sentText }}</span>
+            <a class="btn btn-p" href="{{ sentHref }}" style="height: 30px">{{ sentBtn }}</a>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+
+    <!-- live status strip -->
+    <section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px">
+      <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px"><span class="dot" style="background: #F0616D"></span><span style="font-weight: 600; flex: 1">Needs you · {{ attnCount }}</span><a href="Workspace.dc.html" style="font-size: 12px">See all</a></div>
+        <sc-for list="{{ attention }}" as="at" hint-placeholder-count="3">
+          <div style="display: flex; gap: 10px; align-items: center; font-size: 12.5px; {{ at.rowStyle }}">
+            <span class="chip" style="height: 20px; font-size: 10.5px; color: {{ at.color }}; width: 74px; justify-content: center">{{ at.kind }}</span>
+            <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ at.title }}</span>
+            <sc-if value="{{ at.isInline }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-p" onClick="{{ at.run }}" style="height: 26px; font-size: 11.5px">{{ at.action }}</button>
+            </sc-if>
+            <sc-if value="{{ at.isLink }}" hint-placeholder-val="{{ true }}">
+              <a class="btn" href="Workspace.dc.html" style="height: 26px; font-size: 11.5px">{{ at.action }}</a>
+            </sc-if>
+            <sc-if value="{{ at.done }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 11.5px; color: #9BE3C4">✓ Allowed</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px"><span class="dot pulse" style="background: #9AABFF"></span><span style="font-weight: 600; flex: 1">Agents working · {{ agentsRunning }}</span></div>
+        <sc-for list="{{ agents }}" as="ag" hint-placeholder-count="2">
+          <div style="display: flex; gap: 10px; align-items: center; font-size: 12.5px">
+            <span style="width: 24px; height: 24px; border-radius: 6px; background: #1A1C20; border: 1px solid #2A2D33; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: {{ ag.tint }}">{{ ag.ini }}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+              <span>{{ ag.name }} <span class="dim">· {{ ag.project }}</span></span>
+              <span style="font-size: 11.5px; color: {{ ag.stateColor }}">{{ ag.state }}</span>
+            </span>
+            <sc-if value="{{ ag.running }}" hint-placeholder-val="{{ true }}">
+              <a class="btn btn-g" href="Workspace.dc.html" style="height: 26px; font-size: 11.5px">Watch</a>
+              <button class="btn btn-g" onClick="{{ ag.stop }}" style="height: 26px; font-size: 11.5px; color: #FFB3BC">Stop</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px"><span class="dot" style="background: #3FB68B"></span><span style="font-weight: 600; flex: 1">Today</span><a href="Workspace.dc.html" style="font-size: 12px">Calendar</a></div>
+        <sc-for list="{{ today }}" as="td" hint-placeholder-count="3">
+          <div style="display: flex; gap: 10px; align-items: center; font-size: 12.5px; {{ td.style }}">
+            <span class="mono" style="width: 40px; font-size: 11.5px; color: {{ td.timeColor }}">{{ td.time }}</span>
+            <span style="width: 3px; height: 26px; border-radius: 2px; background: {{ td.bar }}"></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ td.title }}</span>
+              <span class="dim" style="font-size: 11.5px">{{ td.meta }}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- examples -->
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 18px; font-weight: 600">Start from an example</span>
+          <span class="muted" style="font-size: 12.5px">Pick one — it fills the box above, you adjust and send.</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <sc-for list="{{ exTabs }}" as="t" hint-placeholder-count="6">
+          <button class="tab" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px">
+        <sc-for list="{{ examples }}" as="e" hint-placeholder-count="6">
+          <button class="card ex" onClick="{{ e.pick }}" style="{{ e.style }}">
+            <span style="width: 64px; height: 64px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px; padding: 8px; background: {{ e.bg }}; border: 1px solid #2A2D33">
+              <sc-for list="{{ e.icons }}" as="ic" hint-placeholder-count="2">
+                <span style="font-size: 11px; font-weight: 700; color: {{ ic.c }}">{{ ic.t }}</span>
+              </sc-for>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 13.5px">{{ e.title }}</span><sc-if value="{{ e.soon }}" hint-placeholder-val="{{ false }}"><span class="chip" style="height: 19px; font-size: 10.5px">Coming soon</span></sc-if></span>
+              <span class="muted" style="font-size: 12.5px">{{ e.desc }}</span>
+              <span style="display: flex; gap: 5px; flex-wrap: wrap">
+                <sc-for list="{{ e.tags }}" as="tg" hint-placeholder-count="3">
+                  <span class="chip" style="height: 19px; font-size: 10.5px">{{ tg }}</span>
+                </sc-for>
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { prompt: '', agent: 'claude', mode: 'agent', project: 'new', menu: null, sent: false, exTab: 'featured', exPicked: null, attn: {}, stopped: {}, notify: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => () => this.setState(o);
+    const on = 'background:#1E2233;color:#C3CDFF;border-color:#343A66;';
+    const off = 'color:#9298A3;';
+
+    // pickers
+    const AG = [['claude', 'Claude Code', '#E8957A', 'subscription'], ['codex', 'Codex CLI', '#B9BEC7', 'subscription'], ['gemini', 'Gemini CLI', '#8AB4F8', 'sign in'], ['deepseek', 'DeepSeek', '#7C9BFF', 'API key']];
+    const agentOpts = AG.map(([k, label, tint, meta]) => ({ label, tint, meta, check: s.agent === k ? '✓' : '', pick: set({ agent: k, menu: null }) }));
+    const ag = AG.find(a => a[0] === s.agent);
+    const MD = [['agent', 'Agent', 'Edits files and runs commands. Asks before risky ones.'], ['plan', 'Plan', 'Writes a plan first and waits for your approval.'], ['ask', 'Ask', 'Only answers. Changes nothing.']];
+    const modeOpts = MD.map(([k, label, desc]) => ({ label, desc, check: s.mode === k ? '✓' : '', pick: set({ mode: k, menu: null }) }));
+    const PJ = [['new', 'New project', '#3A3F48', 'empty repo'], ['procurement', 'procurement', '#FF7A8A', 'dev-vps-07'], ['procurement-api', 'procurement-api', '#7FD1AE', 'dev-vps-07'], ['landing-site', 'landing-site', '#9AABFF', 'sleeping'], ['mobile-backend', 'mobile-backend', '#B79CFF', 'dev-vps-12']];
+    const projectOpts = PJ.map(([k, label, tint, meta]) => ({ label, tint, meta, check: s.project === k ? '✓' : '', pick: set({ project: k, menu: null }) }));
+    const pj = PJ.find(p => p[0] === s.project);
+    const toggleMenu = (m) => () => this.setState({ menu: s.menu === m ? null : m });
+
+    // examples
+    const EX = [
+      ['build', 'Rust + Angular app with login', 'Rust API with PostgreSQL and an Angular admin panel. Email + password login, roles, CRUD for products.', ['Rust', 'Angular', 'Postgres'], [['Rs', '#E8957A'], ['A', '#FF7A8A']], 'new', true],
+      ['build', 'Landing page with Stripe checkout', 'One-page product site with pricing, Stripe Checkout and a thank-you page. Deploy it to staging.', ['Next.js', 'Stripe'], [['N', '#E6E7EA'], ['$', '#9BE3C4']], 'new', true],
+      ['build', 'Telegram bot with a web dashboard', 'Bot that takes orders in Telegram, stores them in Postgres, and a small React dashboard to see them.', ['Python', 'React'], [['Py', '#F3D36B'], ['Re', '#8AB4F8']], 'new', false],
+      ['fix', 'Find why the API restarts at night', 'Look at the api-gateway logs and memory for the last 3 nights, find the cause and propose a fix.', ['Logs', 'Docker'], [['!', '#F0616D']], 'procurement-api', true],
+      ['fix', 'Make the test suite green', 'Run all tests in procurement, fix the failing ones without changing what they check.', ['Tests'], [['✓', '#9BE3C4']], 'procurement', false],
+      ['fix', 'Speed up the suppliers page', 'The suppliers page takes 3 s to load. Profile it, fix the slowest parts, show before/after.', ['Performance'], [['⚡', '#F3C987']], 'procurement', false],
+      ['ops', 'Put my Laravel app on a server', 'Clone the repo, set up PHP, MySQL and Redis with Docker, run migrations, give me a preview link.', ['Laravel', 'Docker', 'MySQL'], [['PHP', '#9AABFF']], 'new', true],
+      ['ops', 'Nightly database backup', 'Back up the procurement database every night at 03:00, keep 14 days, alert me if it fails.', ['Postgres', 'Cron'], [['DB', '#8AB4F8']], 'procurement', false],
+      ['data', 'iiko purchase report for November', 'Purchases by supplier and category, compared with October, as a table and a PDF.', ['iiko', 'PDF'], [['B', '#F3C987']], null, false, true],
+      ['video', 'Cut a 30-second product teaser', 'From three screen recordings, with captions and music.', ['Video'], [['V', '#FF7A8A']], null, false, true]
+    ];
+    const tabs = [['featured', 'Featured'], ['build', 'Build apps'], ['fix', 'Fix & debug'], ['ops', 'Servers & deploy'], ['data', 'Business · soon'], ['video', 'Video · soon']];
+    const exTabs = tabs.map(([k, label]) => ({ label, pick: set({ exTab: k }), style: s.exTab === k ? on : off }));
+    const shown = EX.filter(e => s.exTab === 'featured' ? (e[6] || e[7]) : e[0] === s.exTab);
+    const BG = { build: '#15172A', fix: '#22161A', ops: '#13201B', data: '#221D12', video: '#22161A' };
+    const examples = shown.map((e) => ({
+      title: e[1], desc: e[2], tags: e[3], icons: e[4].map(([t, c]) => ({ t, c })), soon: !!e[7], bg: BG[e[0]],
+      style: e[7] ? 'opacity:.6;' : s.exPicked === e[1] ? 'border-color:#4A55A8;background:#14162A;' : '',
+      pick: e[7] ? set({}) : () => this.setState({ prompt: e[2], project: e[5] || s.project, exPicked: e[1], sent: false })
+    }));
+
+    // send
+    const sentText = s.project === 'new'
+      ? ag[1] + ' is creating a new project: picking a server, setting up the stack, then starting on your task.'
+      : ag[1] + ' started in ' + pj[1] + ' (' + MD.find(m => m[0] === s.mode)[1] + ' mode). You can watch it live.';
+
+    // status
+    const soonDefs = [['biz', 'Business', 'B', '#F3C987', 'iiko, 1C, Excel reports'], ['video', 'Video', 'V', '#FF7A8A', 'Timeline editor, AI cuts'], ['image', 'Image', 'I', '#9BE3C4', 'Layers, masks, AI fill']];
+    const soon = soonDefs.map(([k, name, ini, tint, desc]) => ({ name, ini, tint, desc,
+      label: s.notify[k] ? '✓ Notify' : 'Soon', style: s.notify[k] ? 'color:#9BE3C4;' : '',
+      toggle: () => this.setState({ notify: { ...s.notify, [k]: !s.notify[k] } }) }));
+    const attnDefs = [
+      ['perm', 'Permission', '#F3C987', 'Claude Code: npm install @angular/cdk', 'Allow', 'inline'],
+      ['pr', 'Review', '#9AABFF', 'PR #14 Supplier status filter', 'Review', 'link'],
+      ['conflict', 'Conflict', '#FFB3BC', '3 files · main → feat/supplier-filter', 'Resolve', 'link'],
+      ['server', 'Server', '#F3C987', 'dev-vps-07 at 90% memory', 'Manage', 'link']
+    ];
+    const attention = attnDefs.map(([k, kind, color, title, action, type]) => {
+      const done = !!s.attn[k];
+      return { kind, color, title, action, isInline: type === 'inline' && !done, isLink: type === 'link', done,
+        rowStyle: done ? 'opacity:.6;' : '', run: () => this.setState({ attn: { ...s.attn, [k]: true } }) };
+    });
+    const attnCount = attention.filter(a => !a.done).length;
+    const agents = [['claude', 'C', '#E8957A', 'Claude Code', 'procurement', 'Waiting for your approval', '#F3C987'], ['codex', 'Cx', '#B9BEC7', 'Codex CLI', 'procurement-api', 'Running tests · 4 min', '#9AABFF']]
+      .map(([k, ini, tint, name, project, state, stateColor]) => {
+        const stopped = !!s.stopped[k];
+        return { ini, tint, name, project, running: !stopped, state: stopped ? 'Stopped by you' : state, stateColor: stopped ? '#7F858F' : stateColor,
+          stop: () => this.setState({ stopped: { ...s.stopped, [k]: true } }) };
+      });
+    const today = [
+      ['10:00', 'Supplier status filter', 'Claude Code · running', '#5B6CFF', '', '#C3CDFF'],
+      ['14:00', 'Fix VAT rounding — review', 'You · procurement-api', '#3FB68B', '', '#E6E7EA'],
+      ['16:30', 'Weekly supplier report email', 'Claude Code · starts by itself', '#5B6CFF', '', '#E6E7EA']
+    ].map(([time, title, meta, bar, style, timeColor]) => ({ time, title, meta, bar, style, timeColor }));
+
+    return {
+      prompt: s.prompt,
+      agentName: ag[1], agentTint: ag[2], agentOpts, modeName: MD.find(m => m[0] === s.mode)[1], modeOpts,
+      projectName: pj[1], projectOpts,
+      mAgent: s.menu === 'agent', mMode: s.menu === 'mode', mProject: s.menu === 'project',
+      openAgent: toggleMenu('agent'), openMode: toggleMenu('mode'), openProject: toggleMenu('project'),
+      send: set({ sent: true, menu: null }), sent: s.sent, sentText, sentBtn: s.project === 'new' ? 'Follow setup' : 'Watch it', sentHref: s.project === 'new' ? 'Main.dc.html' : 'Workspace.dc.html',
+      sendStyle: s.prompt ? '' : 'opacity:.55;',
+      exTabs, examples, soon, attention, attnCount, agents, agentsRunning: agents.filter(a => a.running).length, today
+    };
+  }
+}
+</script>
+</body>
+</html>

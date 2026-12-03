@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Mock-mode stand-in for a project's preview URL (the customer's site, not AI Hub UI). -->
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baku Bistro — rezervasiya</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #FBF7F2; color: #1A1A1A; }
+  .wrap { padding: 28px 40px; display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: .1em; color: #5C1A24; }
+  nav { font-size: 13px; color: #5C1A24; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  .card { background: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 18px rgba(92,26,36,.08); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .field { height: 40px; border: 1px solid #DDD6CC; border-radius: 9px; display: flex; align-items: center; padding: 0 10px; font-size: 13px; }
+  .slots { display: flex; gap: 8px; flex-wrap: wrap; }
+  .slot { height: 36px; padding: 0 14px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; border: 1px solid #DDD6CC; }
+  .slot.on { background: #5C1A24; color: #fff; border-color: #5C1A24; }
+  button { height: 44px; border: 0; border-radius: 10px; background: #5C1A24; color: #fff; font-weight: 600; font-size: 15px; }
+  @media (max-width: 480px) { .wrap { padding: 18px; } h1 { font-size: 26px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="logo">BAKU BISTRO</span><nav>Menyu · Haqqımızda · Əlaqə</nav></header>
+  <h1>Masanızı bir dəqiqəyə<br>rezerv edin</h1>
+  <div class="card">
+    <div class="grid"><span class="field">25 noyabr</span><span class="field">4 nəfər</span><span class="field">+994 50 555 12 34</span></div>
+    <div class="slots">
+      <span class="slot">18:00</span><span class="slot">18:30</span><span class="slot">19:00</span>
+      <span class="slot on">19:30</span><span class="slot">20:00</span><span class="slot">20:30</span>
+    </div>
+    <button type="button">SMS ilə təsdiqlə</button>
+  </div>
+</div>
+</body>
+<script src="/mock/workspace-preview.js"></script>
+</html>

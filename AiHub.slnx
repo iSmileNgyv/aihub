@@ -1,0 +1,78 @@
+<Solution>
+  <Project Path="shared/dotnet/Iso.Access/Iso.Access.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/AiHub.AppHost/AiHub.AppHost.csproj" />
+    <Project Path="src/AiHub.BuildingBlocks/AiHub.BuildingBlocks.csproj" />
+    <Project Path="src/AiHub.Host/AiHub.Host.csproj" />
+    <Project Path="src/AiHub.ServiceDefaults/AiHub.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Approvals/">
+    <Project Path="src/Modules/Approvals/AiHub.Modules.Approvals.Contracts/AiHub.Modules.Approvals.Contracts.csproj" />
+    <Project Path="src/Modules/Approvals/AiHub.Modules.Approvals/AiHub.Modules.Approvals.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Deploy/">
+    <Project Path="src/Modules/Deploy/AiHub.Modules.Deploy.Contracts/AiHub.Modules.Deploy.Contracts.csproj" />
+    <Project Path="src/Modules/Deploy/AiHub.Modules.Deploy/AiHub.Modules.Deploy.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/WorkItems/">
+    <Project Path="src/Modules/WorkItems/AiHub.Modules.WorkItems.Contracts/AiHub.Modules.WorkItems.Contracts.csproj" />
+    <Project Path="src/Modules/WorkItems/AiHub.Modules.WorkItems/AiHub.Modules.WorkItems.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Tasks/">
+    <Project Path="src/Modules/Tasks/AiHub.Modules.Tasks.Contracts/AiHub.Modules.Tasks.Contracts.csproj" />
+    <Project Path="src/Modules/Tasks/AiHub.Modules.Tasks/AiHub.Modules.Tasks.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Agents/">
+    <Project Path="src/Modules/Agents/AiHub.Modules.Agents.Contracts/AiHub.Modules.Agents.Contracts.csproj" />
+    <Project Path="src/Modules/Agents/AiHub.Modules.Agents/AiHub.Modules.Agents.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Resources/">
+    <Project Path="src/Modules/Resources/AiHub.Modules.Resources.Contracts/AiHub.Modules.Resources.Contracts.csproj" />
+    <Project Path="src/Modules/Resources/AiHub.Modules.Resources/AiHub.Modules.Resources.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Runners/">
+    <Project Path="src/Modules/Runners/AiHub.Modules.Runners.Contracts/AiHub.Modules.Runners.Contracts.csproj" />
+    <Project Path="src/Modules/Runners/AiHub.Modules.Runners/AiHub.Modules.Runners.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Projects/">
+    <Project Path="src/Modules/Projects/AiHub.Modules.Projects.Contracts/AiHub.Modules.Projects.Contracts.csproj" />
+    <Project Path="src/Modules/Projects/AiHub.Modules.Projects/AiHub.Modules.Projects.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Repos/">
+    <Project Path="src/Modules/Repos/AiHub.Modules.Repos.Contracts/AiHub.Modules.Repos.Contracts.csproj" />
+    <Project Path="src/Modules/Repos/AiHub.Modules.Repos/AiHub.Modules.Repos.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Models/">
+    <Project Path="src/Modules/Models/AiHub.Modules.Models.Contracts/AiHub.Modules.Models.Contracts.csproj" />
+    <Project Path="src/Modules/Models/AiHub.Modules.Models/AiHub.Modules.Models.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Tenancy/">
+    <Project Path="src/Modules/Tenancy/AiHub.Modules.Tenancy.Contracts/AiHub.Modules.Tenancy.Contracts.csproj" />
+    <Project Path="src/Modules/Tenancy/AiHub.Modules.Tenancy/AiHub.Modules.Tenancy.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Plugins/">
+    <Project Path="src/Modules/Plugins/AiHub.Modules.Plugins.Contracts/AiHub.Modules.Plugins.Contracts.csproj" />
+    <Project Path="src/Modules/Plugins/AiHub.Modules.Plugins/AiHub.Modules.Plugins.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Tests/">
+    <Project Path="src/Modules/Tests/AiHub.Modules.Tests.Contracts/AiHub.Modules.Tests.Contracts.csproj" />
+    <Project Path="src/Modules/Tests/AiHub.Modules.Tests/AiHub.Modules.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AiHub.Modules.Tests.Tests/AiHub.Modules.Tests.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Deploy.Tests/AiHub.Modules.Deploy.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Models.Tests/AiHub.Modules.Models.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Projects.Tests/AiHub.Modules.Projects.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Repos.Tests/AiHub.Modules.Repos.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Resources.Tests/AiHub.Modules.Resources.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Runners.Tests/AiHub.Modules.Runners.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Agents.Tests/AiHub.Modules.Agents.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Tasks.Tests/AiHub.Modules.Tasks.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Plugins.Tests/AiHub.Modules.Plugins.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.WorkItems.Tests/AiHub.Modules.WorkItems.Tests.csproj" />
+    <Project Path="tests/AiHub.ArchitectureTests/AiHub.ArchitectureTests.csproj" />
+    <Project Path="tests/AiHub.BuildingBlocks.Tests/AiHub.BuildingBlocks.Tests.csproj" />
+    <Project Path="tests/AiHub.Modules.Tenancy.Tests/AiHub.Modules.Tenancy.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai.iso.com.az/schemas/plugin/v1/manifest.json",
+  "title": "Plugin manifesti v1",
+  "description": "İlk versiyada plugin sistemi yoxdur; sxem indi sabitlənir ki, runner protokolu və Tools modulu ona uyğun qurulsun. Paket imzalıdır: manifest + hub/ + host/ arxivinin sha256-sı naşirin açarı ilə imzalanır.",
+  "type": "object",
+  "required": [
+    "manifest",
+    "id",
+    "name",
+    "version",
+    "publisher"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "description": "Tərs domen, məsələn az.iso.procurax."
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "publisher": {
+      "type": "object",
+      "required": [
+        "name",
+        "key_id"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        }
+      }
+    },
+    "hub": {
+      "type": "string",
+      "pattern": ">=?\\d",
+      "description": "Uyğun Hub versiyası, məsələn >=1.0."
+    },
+    "settings": {
+      "type": "object",
+      "description": "Tenant quraşdırarkən doldurduğu forma (JSON Schema). secret: true sahələr mərkəzdə şifrəli saxlanır və yalnız host-a job.secrets ilə gedir. Genişlənmə: ../plugins/extension-points.schema.json#/$defs/settings (secret, x-project, x-stricter).",
+      "properties": {
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tracked_paths": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*/?$"
+          },
+          "description": "Project-relative directories copied into Git task worktrees and applied to the project workspace when the task is merged."
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Host hissəsinin sandbox-dan kənara çata biləcəyi yerlər. Manifestdə olmayan hər şey bağlıdır.",
+      "properties": {
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "host:port və ya {settings.base_url} yer tutucusu."
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Oxuma üçün icazəli yollar (yalnız oxu)."
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "description": "Plugin-in gətirdiyi agent şablonları.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "instructions"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "hub/ içində fayl yolu (markdown)."
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "engine": {
+            "type": "object",
+            "description": "Tövsiyə olunan mühərrik; tenant dəyişə bilər."
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "input_schema",
+          "risk",
+          "impl"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "input_schema": {
+            "type": "object"
+          },
+          "output_schema": {
+            "type": "object"
+          },
+          "risk": {
+            "enum": [
+              "read",
+              "write",
+              "money",
+              "destroy"
+            ]
+          },
+          "impl": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "method",
+                  "url"
+                ],
+                "description": "Deklarativ HTTP: host yerli API-yə sorğu göndərir.",
+                "properties": {
+                  "kind": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "PATCH",
+                      "DELETE"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "{settings.x} və {input.y} yer tutucuları ilə."
+                  },
+                  "headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "body": {
+                    "description": "Şablon; {input.*} ilə doldurulur."
+                  },
+                  "result": {
+                    "type": "string",
+                    "description": "Cavabdan çıxışı seçən JSONPath."
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "module",
+                  "export"
+                ],
+                "description": "Mürəkkəb məntiq: WASM modulu (WASI), sandbox-da.",
+                "properties": {
+                  "kind": {
+                    "const": "wasm"
+                  },
+                  "module": {
+                    "type": "string",
+                    "description": "host/ içində .wasm faylı."
+                  },
+                  "export": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "pricing": {
+            "type": "object",
+            "properties": {
+              "per_call": {
+                "type": "string",
+                "description": "decimal, USD"
+              }
+            }
+          }
+        }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "description": "Hədəf sistemin UI-ına yerləşdirilən JS panel (isteğə bağlı).",
+      "properties": {
+        "entry": {
+          "type": "string"
+        }
+      }
+    },
+    "endpoint": {
+      "$ref": "../plugins/extension-points.schema.json#/$defs/endpoint"
+    },
+    "hooks": {
+      "type": "array",
+      "items": {
+        "$ref": "../plugins/extension-points.schema.json#/$defs/hook"
+      }
+    },
+    "agent_tool_servers": {
+      "type": "array",
+      "items": {
+        "$ref": "../plugins/extension-points.schema.json#/$defs/agent_tool_server"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../plugins/extension-points.schema.json#/$defs/action"
+      }
+    },
+    "resource_types": {
+      "type": "array",
+      "items": { "$ref": "../plugins/extension-points.schema.json#/$defs/resource_type" }
+    },
+    "deploy_targets": {
+      "type": "array",
+      "items": {
+        "$ref": "../plugins/extension-points.schema.json#/$defs/deploy_target"
+      }
+    },
+    "agent_instructions": {
+      "type": "array",
+      "items": {
+        "$ref": "../plugins/extension-points.schema.json#/$defs/agent_instruction"
+      }
+    }
+  }
+}

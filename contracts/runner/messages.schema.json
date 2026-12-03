@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai.iso.com.az/schemas/runner/v1/messages.json",
+  "title": "Runner protokolu v1 — mesajlar",
+  "description": "Hər WebSocket frame bu oneOf-dan biridir. Tanınmayan sahələr ötürülür (additionalProperties açıqdır).",
+  "oneOf": [
+    { "$ref": "#/$defs/challenge" },
+    { "$ref": "#/$defs/auth" },
+    { "$ref": "#/$defs/ready" },
+    { "$ref": "#/$defs/ping" },
+    { "$ref": "#/$defs/pong" },
+    { "$ref": "#/$defs/ack" },
+    { "$ref": "#/$defs/job.assign" },
+    { "$ref": "#/$defs/job.accept" },
+    { "$ref": "#/$defs/job.reject" },
+    { "$ref": "#/$defs/job.event" },
+    { "$ref": "#/$defs/job.checkpoint" },
+    { "$ref": "#/$defs/job.result" },
+    { "$ref": "#/$defs/job.cancel" },
+    { "$ref": "#/$defs/job.input" },
+    { "$ref": "#/$defs/job.revoked" },
+    { "$ref": "#/$defs/stream.open" },
+    { "$ref": "#/$defs/stream.data" },
+    { "$ref": "#/$defs/stream.resize" },
+    { "$ref": "#/$defs/stream.close" },
+    { "$ref": "#/$defs/update.available" },
+    { "$ref": "#/$defs/update.failed" },
+    { "$ref": "#/$defs/error" }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z]+_[0-9A-HJKMNP-TV-Z]{26}$" },
+    "time": { "type": "string", "format": "date-time" },
+    "jobRef": {
+      "type": "object",
+      "required": ["job_id", "attempt"],
+      "properties": {
+        "job_id": { "$ref": "#/$defs/id" },
+        "attempt": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "seqJobRef": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "required": ["seq"],
+      "properties": { "seq": { "type": "integer", "minimum": 1 } }
+    },
+    "load": {
+      "type": "object",
+      "properties": {
+        "running": { "type": "integer", "minimum": 0 },
+        "cpu": { "type": "number", "minimum": 0, "maximum": 1, "description": "0..1" },
+        "cpu_count": { "type": "integer", "minimum": 1, "maximum": 2147483647, "description": "Logical CPUs visible to the runner." },
+        "mem": { "type": "number", "minimum": 0, "maximum": 1 },
+        "disk_free": { "type": "integer", "minimum": 0, "description": "bayt" }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$" },
+      "description": "Runner-in icra etdiyi alət adları, məsələn fs.read, exec.run, agent.cli."
+    },
+    "blob": {
+      "type": "object",
+      "required": ["blob_id", "size", "sha256"],
+      "properties": {
+        "blob_id": { "$ref": "#/$defs/id" },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "content_type": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "challenge": {
+      "type": "object", "required": ["type", "nonce", "protocol"],
+      "properties": {
+        "type": { "const": "challenge" },
+        "nonce": { "type": "string", "minLength": 32 },
+        "protocol": { "const": 1 }
+      }
+    },
+    "auth": {
+      "type": "object", "required": ["type", "runner_id", "signature", "version", "capabilities"],
+      "properties": {
+        "type": { "const": "auth" },
+        "runner_id": { "$ref": "#/$defs/id" },
+        "signature": { "type": "string", "description": "base64(ed25519(nonce ‖ runner_id))" },
+        "version": { "type": "string" },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "load": { "$ref": "#/$defs/load" }
+      }
+    },
+    "ready": {
+      "type": "object", "required": ["type", "leases"],
+      "properties": {
+        "type": { "const": "ready" },
+        "leases": { "type": "array", "items": { "$ref": "#/$defs/jobRef" }, "description": "Mərkəzə görə hələ bu runner-də olan job-lar. Siyahıda olmayan yerli job-u runner dayandırır." },
+        "acked": {
+          "type": "array",
+          "items": { "allOf": [{ "$ref": "#/$defs/jobRef" }], "required": ["seq"], "properties": { "seq": { "type": "integer" } } },
+          "description": "Hər job üçün mərkəzin aldığı son seq — runner bundan sonrakıları təkrar göndərir."
+        }
+      }
+    },
+    "ping": { "type": "object", "required": ["type"], "properties": { "type": { "const": "ping" }, "load": { "$ref": "#/$defs/load" }, "jobs": { "type": "array", "items": { "$ref": "#/$defs/jobRef" }, "description": "Runner-də aktiv job-lar — lease-ləri yeniləyir." } } },
+    "pong": { "type": "object", "required": ["type"], "properties": { "type": { "const": "pong" } } },
+    "ack": {
+      "allOf": [{ "$ref": "#/$defs/seqJobRef" }],
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "const": "ack" } }
+    },
+    "job.assign": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object",
+      "required": ["type", "task_id", "tool", "input", "deadline", "sig"],
+      "properties": {
+        "type": { "const": "job.assign" },
+        "task_id": { "$ref": "#/$defs/id" },
+        "tool": { "type": "string" },
+        "input": { "type": "object" },
+        "checkpoint": { "type": ["object", "null"] },
+        "deadline": { "$ref": "#/$defs/time" },
+        "interactive": { "type": "boolean", "default": false },
+        "secrets": { "type": "object", "additionalProperties": { "type": "string" } },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "cpu": { "type": "number" },
+            "memory_mb": { "type": "integer" },
+            "timeout_s": { "type": "integer" },
+            "network": { "type": "array", "items": { "type": "string" }, "description": "İcazəli host-lar; boş = şəbəkə yoxdur, yoxdursa = runner default-u." }
+          }
+        },
+        "sig": { "type": "string", "description": "base64(ed25519(job_id ‖ attempt ‖ tool ‖ sha256(canonical(input)) ‖ deadline)) — hub_signing_key." }
+      }
+    },
+    "job.accept": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "const": "job.accept" } }
+    },
+    "job.reject": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object", "required": ["type", "reason"],
+      "properties": {
+        "type": { "const": "job.reject" },
+        "reason": { "enum": ["unsupported_tool", "bad_signature", "overloaded", "expired", "invalid_input"] },
+        "message": { "type": "string" }
+      }
+    },
+    "job.event": {
+      "allOf": [{ "$ref": "#/$defs/seqJobRef" }],
+      "type": "object", "required": ["type", "kind", "at"],
+      "properties": {
+        "type": { "const": "job.event" },
+        "at": { "$ref": "#/$defs/time" },
+        "kind": { "enum": ["log", "progress", "agent", "artifact"] },
+        "stream": { "enum": ["stdout", "stderr"], "description": "kind=log" },
+        "text": { "type": "string" },
+        "percent": { "type": "number", "minimum": 0, "maximum": 100, "description": "kind=progress" },
+        "agent": {
+          "type": "object",
+          "description": "kind=agent — CLI agentin bir addımı. step=usage: ya token sayları, ya da yalnız `rate_limits` = {five_hour?, weekly?} (hər biri {used_percent: 0..100, resets_at: epoch saniyə}) — provayderin öz limit faizi (claude-code: stream-json rate_limit_event.unifiedWindows; codex: rollout token_count.rate_limits).",
+          "properties": {
+            "step": { "enum": ["message", "thinking", "tool_call", "tool_result", "file_change", "usage"] },
+            "data": { "type": "object" }
+          }
+        },
+        "blob": { "$ref": "#/$defs/blob", "description": "kind=artifact" }
+      }
+    },
+    "job.checkpoint": {
+      "allOf": [{ "$ref": "#/$defs/seqJobRef" }],
+      "type": "object", "required": ["type", "state"],
+      "properties": {
+        "type": { "const": "job.checkpoint" },
+        "state": { "type": "object" },
+        "blob": { "$ref": "#/$defs/blob" }
+      }
+    },
+    "job.result": {
+      "allOf": [{ "$ref": "#/$defs/seqJobRef" }],
+      "type": "object", "required": ["type", "status"],
+      "properties": {
+        "type": { "const": "job.result" },
+        "status": { "enum": ["succeeded", "failed", "cancelled"] },
+        "output": { "type": "object" },
+        "error": {
+          "type": "object", "required": ["code", "message", "retryable"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" },
+            "retryable": { "type": "boolean" }
+          }
+        },
+        "usage": {
+          "type": "object",
+          "description": "Billing üçün: runner vaxtı və (agent.cli üçün) model tokenləri.",
+          "properties": {
+            "wall_ms": { "type": "integer" },
+            "cpu_ms": { "type": "integer" },
+            "input_tokens": { "type": "integer" },
+            "output_tokens": { "type": "integer" },
+            "cached_tokens": { "type": "integer" },
+            "model": { "type": "string" }
+          }
+        }
+      }
+    },
+    "job.cancel": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "const": "job.cancel" }, "reason": { "type": "string" } }
+    },
+    "job.input": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object", "required": ["type", "data"],
+      "properties": { "type": { "const": "job.input" }, "data": { "type": "object" } }
+    },
+    "job.revoked": {
+      "allOf": [{ "$ref": "#/$defs/jobRef" }],
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "const": "job.revoked" } }
+    },
+    "stream.open": {
+      "type": "object", "required": ["type", "stream_id", "kind"],
+      "properties": {
+        "type": { "const": "stream.open" },
+        "stream_id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["terminal", "logs"] },
+        "job_id": { "$ref": "#/$defs/id" },
+        "cwd": { "type": "string" },
+        "cols": { "type": "integer" },
+        "rows": { "type": "integer" },
+        "sig": { "type": "string", "description": "terminal üçün məcburi: base64(ed25519(stream_id ‖ kind ‖ cwd))." }
+      }
+    },
+    "stream.data": {
+      "type": "object", "required": ["type", "stream_id", "data"],
+      "properties": { "type": { "const": "stream.data" }, "stream_id": { "$ref": "#/$defs/id" }, "data": { "type": "string", "contentEncoding": "base64" } }
+    },
+    "stream.resize": {
+      "type": "object", "required": ["type", "stream_id", "cols", "rows"],
+      "properties": { "type": { "const": "stream.resize" }, "stream_id": { "$ref": "#/$defs/id" }, "cols": { "type": "integer" }, "rows": { "type": "integer" } }
+    },
+    "stream.close": {
+      "type": "object", "required": ["type", "stream_id"],
+      "properties": { "type": { "const": "stream.close" }, "stream_id": { "$ref": "#/$defs/id" }, "exit_code": { "type": "integer" } }
+    },
+    "update.available": {
+      "type": "object", "required": ["type", "version", "url", "sha256", "sig"],
+      "properties": {
+        "type": { "const": "update.available" },
+        "version": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sig": { "type": "string", "description": "release_signing_key ilə: base64(ed25519(version ‖ sha256))" }
+      }
+    },
+    "update.failed": {
+      "type": "object", "required": ["type", "version", "reason"],
+      "properties": { "type": { "const": "update.failed" }, "version": { "type": "string" }, "reason": { "type": "string" } }
+    },
+    "error": {
+      "type": "object", "required": ["type", "code", "message"],
+      "properties": {
+        "type": { "const": "error" },
+        "code": { "enum": ["unsupported", "invalid_message", "unknown_job", "internal"] },
+        "message": { "type": "string" },
+        "ref": { "type": "object", "description": "Xətaya səbəb olan mesajın açarları (job_id, seq və s.)." }
+      }
+    }
+  }
+}

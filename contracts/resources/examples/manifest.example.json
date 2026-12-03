@@ -1,0 +1,21 @@
+{
+  "manifest": 1,
+  "id": "org.example.design-resources",
+  "name": "Design resources",
+  "version": "1.0.0",
+  "publisher": { "name": "Example" },
+  "endpoint": {
+    "base_url": "https://resources.example.org",
+    "headers": { "X-Figma-Token": "{secrets.figma_token}" }
+  },
+  "settings": {
+    "schema": {
+      "type": "object",
+      "properties": { "figma_token": { "type": "string", "secret": true } }
+    }
+  },
+  "resource_types": [
+    { "key": "figma", "label": "Figma", "process_url": "/figma/process", "read_url": "/figma/read" },
+    { "key": "archimate", "label": "ArchiMate", "process_url": "/archimate/process", "read_url": "/archimate/read" }
+  ]
+}

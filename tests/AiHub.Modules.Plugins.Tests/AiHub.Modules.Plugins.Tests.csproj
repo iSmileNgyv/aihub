@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AiHub.Host\AiHub.Host.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Plugins\AiHub.Modules.Plugins\AiHub.Modules.Plugins.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../AiHub.Modules.Tenancy.Tests/AiHubApiFactory.cs" Link="Infrastructure/AiHubApiFactory.cs" />
+    <Compile Include="../AiHub.Modules.Tenancy.Tests/TestJwt.cs" Link="Infrastructure/TestJwt.cs" />
+    <Compile Include="../AiHub.Modules.Tenancy.Tests/TestApi.cs" Link="Infrastructure/TestApi.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

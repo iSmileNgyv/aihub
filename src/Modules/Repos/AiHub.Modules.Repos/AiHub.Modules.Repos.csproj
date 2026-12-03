@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../Tests/AiHub.Modules.Tests.Contracts/AiHub.Modules.Tests.Contracts.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AiHub.BuildingBlocks\AiHub.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\AiHub.Modules.Repos.Contracts\AiHub.Modules.Repos.Contracts.csproj" />
+    <ProjectReference Include="../../Tenancy/AiHub.Modules.Tenancy.Contracts/AiHub.Modules.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../Runners/AiHub.Modules.Runners.Contracts/AiHub.Modules.Runners.Contracts.csproj" />
+    <ProjectReference Include="../../Projects/AiHub.Modules.Projects.Contracts/AiHub.Modules.Projects.Contracts.csproj" />
+    <ProjectReference Include="../../Plugins/AiHub.Modules.Plugins.Contracts/AiHub.Modules.Plugins.Contracts.csproj" />
+    <ProjectReference Include="../../Tasks/AiHub.Modules.Tasks.Contracts/AiHub.Modules.Tasks.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <InternalsVisibleTo Include="AiHub.Modules.Repos.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+end_of_line = lf
+
+[*.{json,yml,yaml,csproj,props,slnx}]
+indent_size = 2
+
+# EF migrations are generated; do not analyze them.
+[**/Migrations/*.cs]
+generated_code = true
+
+# Test method names use underscores for readability.
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none
+# Inline array literals in test data are fine.
+dotnet_diagnostic.CA1861.severity = none
